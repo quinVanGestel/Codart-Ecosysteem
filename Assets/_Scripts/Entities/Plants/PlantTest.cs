@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlantTest : Plant
+public class Carrot : Plant
 {
     
 }
