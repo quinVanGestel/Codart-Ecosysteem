@@ -10,8 +10,13 @@ public class OrganismManager : MonoBehaviour
         touchCheck.SelectSpawnableObject(0);
     }
 
-    public void Wolf()
+    public void Paprika()
     {
         touchCheck.SelectSpawnableObject(1);
+    }
+
+    public void Wolf()
+    {
+        touchCheck.SelectSpawnableObject(2);
     }
 }
