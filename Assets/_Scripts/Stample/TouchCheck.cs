@@ -1,51 +1,199 @@
-
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.EnhancedTouch;
+using System.Collections.Generic;
 
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
-public class TouchCubeBrush : MonoBehaviour
+public class TouchCheck : MonoBehaviour
 {
+    [Header("Touch")]
+    public bool MouseAsTouch = true;
+
+    private IPlayShortSound soundManager;
+
+    [Header("Object Spawning")]
     public Camera MainCamera;
-    public GameObject CubePrefab;
 
-    public float _spawnHeight = 24f;
+    public List<GameObject> OrganismList = new List<GameObject>();
+
+    private int selectedObjectIndex = 0;
+
+    public float SpawnHeight = 24f;
+    public float SpawnDistance = 1f;
     public float SpawnDelay = 0.5f;
+    public float RandomRotation = 0f;
 
-    private float _nextSpawnTime;
+
+    [Header("Object Limit")]
+    public int EcoSystemCap = 50;
+
+    private Dictionary<int, float> nextSpawnTime =
+        new Dictionary<int, float>();
+
+    private List<GameObject> _inEcosystem =
+        new List<GameObject>();
+
+    void Awake()
+    {
+        soundManager = GetComponent<IPlayShortSound>();
+
+        if (soundManager == null)
+            Debug.LogWarning("IPlayShortSound not found!");
+    }
+
+    void OnEnable()
+    {
+        EnhancedTouchSupport.Enable();
+
+        if (MouseAsTouch)
+            TouchSimulation.Enable();
+    }
+
+    void OnDisable()
+    {
+        if (MouseAsTouch)
+            TouchSimulation.Disable();
+
+        EnhancedTouchSupport.Disable();
+    }
 
     void Update()
     {
         foreach (var touch in Touch.activeTouches)
         {
+            int fingerID = touch.finger.index;
+
             if (touch.phase == UnityEngine.InputSystem.TouchPhase.Began ||
                 touch.phase == UnityEngine.InputSystem.TouchPhase.Moved)
             {
-                if (Time.time >= _nextSpawnTime)
+                if (!nextSpawnTime.ContainsKey(fingerID))
+                    nextSpawnTime[fingerID] = 0f;
+
+                if (Time.time >= nextSpawnTime[fingerID])
                 {
                     SpawnCube(touch.screenPosition);
-                    _nextSpawnTime = Time.time + SpawnDelay;
+                    nextSpawnTime[fingerID] = Time.time + SpawnDelay;
                 }
+            }
+
+            if (touch.phase == UnityEngine.InputSystem.TouchPhase.Ended ||
+                touch.phase == UnityEngine.InputSystem.TouchPhase.Canceled)
+            {
+                nextSpawnTime.Remove(fingerID);
             }
         }
     }
 
+    // Wordt aangeroepen door het andere script
+    public void SelectSpawnableObject(int index)
+    {
+        if (index < 0 || index >= OrganismList.Count)
+        {
+            Debug.LogWarning("Invalid spawn object index!");
+            return;
+        }
+
+        selectedObjectIndex = index;
+
+        Debug.Log("Selected: " + OrganismList[index].name);
+    }
 
     void SpawnCube(Vector2 screenPosition)
     {
+        _inEcosystem.RemoveAll(cube => cube == null);
+
+        if (MainCamera == null || OrganismList.Count == 0)
+            return;
+
+        if (selectedObjectIndex >= OrganismList.Count ||
+            OrganismList[selectedObjectIndex] == null)
+            return;
+
+        if (_inEcosystem.Count >= EcoSystemCap)
+            return;
+
         Ray ray = MainCamera.ScreenPointToRay(screenPosition);
 
         if (Physics.Raycast(ray, out RaycastHit hit))
         {
+            // Niet spawnen op bestaande organismen
+            if (IsSpawnedObject(hit.collider.transform))
+                return;
+
             Vector3 spawnPosition = new Vector3(
                 hit.point.x,
-                transform.position.y + _spawnHeight,
+                transform.position.y + SpawnHeight,
                 hit.point.z
             );
 
-            Instantiate(CubePrefab, spawnPosition, Quaternion.identity);
+            // Minimale afstand tussen spawned objects
+            foreach (GameObject organism in _inEcosystem)
+            {
+                Vector2 existingPosition = new Vector2(
+                    organism.transform.position.x,
+                    organism.transform.position.z
+                );
 
-            Debug.Log("Cube spawned at Y: " + spawnPosition.y);
+                Vector2 newPosition = new Vector2(
+                    spawnPosition.x,
+                    spawnPosition.z
+                );
+
+                if (Vector2.Distance(existingPosition, newPosition) < SpawnDistance)
+                    return;
+            }
+
+            Vector3 rotation = OrganismList[selectedObjectIndex].transform.rotation.eulerAngles;
+
+            rotation.z = Random.Range(0f, 360f);
+
+            GameObject newObject = Instantiate(
+                OrganismList[selectedObjectIndex],
+                spawnPosition,
+                Quaternion.Euler(rotation)
+            );
+
+            _inEcosystem.Add(newObject);
+
+            soundManager?.PlayPop();
+        }
+    }
+
+    bool IsSpawnedObject(Transform hitTransform)
+    {
+        foreach (GameObject organism in _inEcosystem)
+        {
+            if (organism == null)
+                continue;
+
+            if (hitTransform == organism.transform ||
+                hitTransform.IsChildOf(organism.transform))
+                return true;
+        }
+
+        return false;
+    }
+
+    void OnGUI()
+    {
+        GUI.Label(
+            new Rect(10, 10, 300, 30),
+            "Active Fingers: " + Touch.activeTouches.Count
+        );
+
+        GUI.Label(
+            new Rect(10, 40, 300, 30),
+            "Organisme: " + _inEcosystem.Count + " / " + EcoSystemCap
+        );
+
+        if (OrganismList.Count > 0 &&
+            selectedObjectIndex < OrganismList.Count)
+        {
+            GUI.Label(
+                new Rect(10, 70, 300, 30),
+                "Selected: " + OrganismList[selectedObjectIndex].name
+            );
         }
     }
 }

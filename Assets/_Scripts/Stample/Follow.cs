@@ -1,106 +1,105 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem.EnhancedTouch;
+using System.Collections.Generic;
+
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 public class Follow : MonoBehaviour
 {
-    public bool MouseAsTouch = true;
-    public Camera _mainCamera;
+    public Camera MainCamera;
+    public GameObject CursorPrefab;
 
-    private float _fixedHeight = 160f;
+    [Header("Settings")]
+    public float SpawnDistance = 0.02f;
+    private int _spawnedCubes = 0;
+    public int CubeCap = 50;
+    public int MaxCursors = 10;
 
-    private MeshRenderer _meshRenderer;
+    private Dictionary<int, GameObject> cursors = new Dictionary<int, GameObject>();
+    private List<int> activeFingerIDs = new List<int>();
 
-    private float _lastTapTime;
-    public float DoubleTapTime = 0.3f;
 
-    private Vector3 _offset;
-    private bool _recalibrated = false;
-
-    void Awake()
+    void Start()
     {
-        _meshRenderer = GetComponent<MeshRenderer>();
-        _meshRenderer.enabled = false;
-    }
-
-    void OnEnable()
-    {
-        _mainCamera = Camera.main;
-        EnhancedTouchSupport.Enable();
-
-        if (MouseAsTouch)
-            TouchSimulation.Enable();
-    }
-
-    void OnDisable()
-    {
-        if (MouseAsTouch)
-            TouchSimulation.Disable();
-
-        EnhancedTouchSupport.Disable();
-    }
-
-    void FixedUpdate()
-    {
-        if (Touch.activeTouches.Count == 0)
+        for (int i = 0; i < MaxCursors; i++)
         {
-            _meshRenderer.enabled = false;
-            return;
+            GameObject cursor = Instantiate(CursorPrefab);
+            cursor.transform.position = new Vector3(0, -1000, 0);
+
+            cursors.Add(-1 - i, cursor);
         }
+    }
 
-        var touch = Touch.activeTouches[0];
+    void Update()
+    {
+        activeFingerIDs.Clear();
 
-        // Double tap detecteren
-        if (touch.phase == UnityEngine.InputSystem.TouchPhase.Began)
+        foreach (var touch in Touch.activeTouches)
         {
-            if (Time.time - _lastTapTime <= DoubleTapTime)
+            int fingerID = touch.finger.index;
+            activeFingerIDs.Add(fingerID);
+
+            GameObject currentCursor = GetCursor(fingerID);
+
+            if (currentCursor == null)
+                continue;
+
+            Ray ray = MainCamera.ScreenPointToRay(touch.screenPosition);
+
+            if (Physics.Raycast(ray, out RaycastHit hit))
             {
-                Recalibrate(touch.screenPosition);
+                currentCursor.transform.position =
+                    hit.point + hit.normal * SpawnDistance;
             }
-
-            _lastTapTime = Time.time;
+            else
+            {
+                currentCursor.transform.position =
+                    new Vector3(0, -1000, 0);
+            }
         }
 
-        Ray ray = _mainCamera.ScreenPointToRay(touch.screenPosition);
-
-        if (Physics.Raycast(ray, out RaycastHit hit))
+        foreach (var cursor in cursors)
         {
-            _meshRenderer.enabled = true;
-
-            Vector3 targetPosition = new Vector3(
-                hit.point.x,
-                _fixedHeight,
-                hit.point.z
-            );
-
-            if (_recalibrated)
-                targetPosition += _offset;
-
-            transform.position = targetPosition;
-        }
-        else
-        {
-            _meshRenderer.enabled = false;
+            if (!activeFingerIDs.Contains(cursor.Key))
+            {
+                cursor.Value.transform.position =
+                    new Vector3(0, -1000, 0);
+            }
         }
     }
 
-    void Recalibrate(Vector2 touchPosition)
+    GameObject GetCursor(int fingerID)
     {
-        Ray ray = _mainCamera.ScreenPointToRay(touchPosition);
+        if (cursors.ContainsKey(fingerID))
+            return cursors[fingerID];
 
-        if (Physics.Raycast(ray, out RaycastHit hit))
+        foreach (var cursor in cursors)
         {
-            Vector3 targetPosition = new Vector3(
-                hit.point.x,
-                _fixedHeight,
-                hit.point.z
-            );
+            if (!activeFingerIDs.Contains(cursor.Key))
+            {
+                GameObject availableCursor = cursor.Value;
 
-            _offset = transform.position - targetPosition;
-            _recalibrated = true;
+                cursors.Remove(cursor.Key);
+                cursors.Add(fingerID, availableCursor);
 
-            Debug.Log("Cursor recalibrated!");
+                return availableCursor;
+            }
         }
+
+        return null;
+    }
+
+    public bool CanSpawnCube()
+    {
+        if (_spawnedCubes >= CubeCap)
+            return false;
+
+        _spawnedCubes++;
+        return true;
+    }
+
+    public void RemoveCube()
+    {
+        _spawnedCubes = Mathf.Max(0, _spawnedCubes - 1);
     }
 }
