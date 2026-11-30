@@ -21,12 +21,12 @@ public class TouchCheck : MonoBehaviour
     public float SpawnDelay = 0.5f;
 
     [Header("Cube Limit")]
-    public int CubeCap = 50;
+    public int EcoSystemCap = 50;
 
     private Dictionary<int, float> nextSpawnTime =
         new Dictionary<int, float>();
 
-    private List<GameObject> spawnedCubes =
+    private List<GameObject> spawnedOrganism =
         new List<GameObject>();
 
     void Awake()
@@ -89,10 +89,10 @@ public class TouchCheck : MonoBehaviour
             return;
 
         // Verwijder verwijzingen naar vernietigde cubes
-        spawnedCubes.RemoveAll(cube => cube == null);
+        spawnedOrganism.RemoveAll(cube => cube == null);
 
         // Controleer CubeCap
-        if (spawnedCubes.Count >= CubeCap)
+        if (spawnedOrganism.Count >= EcoSystemCap)
             return;
 
         Ray ray = MainCamera.ScreenPointToRay(screenPosition);
@@ -111,7 +111,7 @@ public class TouchCheck : MonoBehaviour
 
             GameObject newCube = Instantiate(CubePrefab,spawnPosition,Quaternion.identity);
 
-            spawnedCubes.Add(newCube);
+            spawnedOrganism.Add(newCube);
 
             soundManager?.PlayPop();
         }
@@ -126,7 +126,7 @@ public class TouchCheck : MonoBehaviour
 
         GUI.Label(
             new Rect(10, 40, 300, 30),
-            "Cubes: " + spawnedCubes.Count + " / " + CubeCap
+            "Organisme: " + spawnedOrganism.Count + " / " + EcoSystemCap
         );
     }
 }
