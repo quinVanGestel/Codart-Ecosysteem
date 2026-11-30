@@ -1,5 +1,3 @@
-using System.Threading.Tasks;
-using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(SunRayCalculations))]
@@ -24,8 +22,7 @@ public class Sun : MonoBehaviour
 
     private float _timeSinceLastRay;
 
-    public float MaxDistance;
-    public bool DebugMode;
+    [SerializeField] private float _maxDistance;
 
     private SunRayCalculations _sunRayCalculations; // Backing field, don't use this.
     private SunRayCalculations SunRayCalculations
@@ -71,7 +68,7 @@ public class Sun : MonoBehaviour
         Vector3 origin = SunRayCalculations._origin;
         Ray ray = new(origin, direction);
         Debug.DrawRay(origin, direction);
-        Physics.Raycast(ray, out RaycastHit hitInfo, MaxDistance);
+        Physics.Raycast(ray, out RaycastHit hitInfo, _maxDistance);
 
         ProcessRaycastHit(hitInfo);
 
