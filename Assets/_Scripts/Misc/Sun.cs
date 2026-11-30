@@ -5,18 +5,20 @@ using UnityEngine;
 [RequireComponent(typeof(SunRayCalculations))]
 public class Sun : MonoBehaviour
 {
+    [Tooltip("The amount of rays the sun sends every second. Does not increase the total amount of energy the sun gives out. Only the way it is spread.")]
     [SerializeField] private float _raysPerSecond;
+    [Tooltip("The amount of energy the sun sends to the land every second. Will never be any more or any less than this number. If the land were completely covered in plants, this number is the amount of energy that would enter the system.")]
     [SerializeField] private float _energyPerSecond;
     private float _energyPerRay
     {
         get
         {
-            if (_energyPerRay == 0)
+            if (_raysPerSecond == 0)
             {
                 return 0f;
             }
 
-            return _energyPerSecond / _energyPerRay;
+            return _energyPerSecond / _raysPerSecond;
         }
     }
 
@@ -24,7 +26,6 @@ public class Sun : MonoBehaviour
 
     public float MaxDistance;
     public bool DebugMode;
-    private int _sentRayAmount;
 
     private SunRayCalculations _sunRayCalculations; // Backing field, don't use this.
     private SunRayCalculations SunRayCalculations
@@ -36,33 +37,13 @@ public class Sun : MonoBehaviour
         }
     }
 
-    private void Start()
-    {
-        // Debug.Log("generalDirection " + generalDirection);
-        // Debug.Log("transform.rotation.eulerAngles "+transform.rotation.eulerAngles);
-    }
-
     private void Update()
     {
         RayRoutineEntry();
     }
 
-    // private int raysToSendThisFrame()
-    // {
-    //     return Mathf.FloorToInt(_raysPerSecond * Time.deltaTime);
-    // }
-
     private void RayRoutineEntry()
     {
-        //     int raysToSend = raysToSendThisFrame();
-        //     while (raysToSend != 0)
-        //     {
-        //         SendRay();
-        //         raysToSend--;
-        //     }
-
-
-
         if (_timeSinceLastRay <= 1f / _raysPerSecond)
         {
             _timeSinceLastRay += Time.deltaTime;
@@ -94,8 +75,8 @@ public class Sun : MonoBehaviour
 
         ProcessRaycastHit(hitInfo);
 
-        Debug.Log("Ray sent");
-        Debug.Log("Ray has been sent from " + origin + " to direction " + direction);
+        // Debug.Log("Ray sent");
+        // Debug.Log("Ray has been sent from " + origin + " to direction " + direction);
     }
 
     private void ProcessRaycastHit(RaycastHit hitInfo)

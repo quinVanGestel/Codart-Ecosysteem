@@ -1,8 +1,8 @@
 namespace Interfaces
 {
-    interface ISunRayable
+    public interface ISunRayable
     {
-        public void ReceiveEnergy(float energy);
+        public abstract void ReceiveEnergy(float energy);
     }
 
 }
