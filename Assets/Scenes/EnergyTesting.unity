@@ -248,8 +248,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sun
   _raysPerSecond: 8
   _energyPerSecond: 8
-  MaxDistance: 8
-  DebugMode: 0
+  _maxDistance: 8
 --- !u!114 &591025099
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -399,6 +398,7 @@ GameObject:
   - component: {fileID: 1228790327}
   - component: {fileID: 1228790326}
   - component: {fileID: 1228790325}
+  - component: {fileID: 1228790329}
   m_Layer: 0
   m_Name: Bush
   m_TagString: Untagged
@@ -499,6 +499,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1228790329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1228790324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4af62a647d2f2cd459f1ffb1f21c72b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlantTest
+  _efficiency: 1
 --- !u!1 &1514661329
 GameObject:
   m_ObjectHideFlags: 0
