@@ -571,7 +571,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c609688ef68089547af6f589e0f0a02a, type: 2}
+  - {fileID: 2100000, guid: e090452162dd8534bb73862959d8f4cf, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1528,7 +1528,7 @@ MonoBehaviour:
   MouseAsTouch: 1
   MainCamera: {fileID: 765812929}
   OrganismList:
-  - {fileID: 8842883062529486438, guid: 43964ff5fc2d586468f812d64d1020e6, type: 3}
+  - {fileID: 6585047687376030915, guid: 5c712013fa32ce74096543c96887f259, type: 3}
   - {fileID: 2020003738821884414, guid: efa97a81d2184ae48b3bdb9b1dcb3ecd, type: 3}
   SpawnHeight: 24
   SpawnDistance: 0.02
