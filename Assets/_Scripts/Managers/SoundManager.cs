@@ -7,17 +7,16 @@ public interface IPlayShortSound
 
 public class SoundManager : MonoBehaviour, IPlayShortSound
 {
-    [Header("Sounds")]
-    public AudioSource pop;
+    public AudioSource Placesound;
 
     public void PlayPop()
     {
-        if (pop == null)
+        if (Placesound == null || Placesound.clip == null)
         {
-            Debug.LogWarning("Pop AudioSource is missing!");
+            Debug.LogWarning("Pop AudioSource or clip is missing!");
             return;
         }
 
-        pop.PlayOneShot(pop.clip);
+        Placesound.PlayOneShot(Placesound.clip);
     }
 }

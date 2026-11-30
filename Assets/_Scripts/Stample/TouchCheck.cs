@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.EnhancedTouch;
@@ -10,32 +9,37 @@ public class TouchCheck : MonoBehaviour
 {
     [Header("Touch")]
     public bool MouseAsTouch = true;
+
     private IPlayShortSound soundManager;
 
-    [Header("Cube Spawning")]
+    [Header("Object Spawning")]
     public Camera MainCamera;
-    public GameObject CubePrefab;
+
+    public List<GameObject> OrganismList = new List<GameObject>();
+
+    private int selectedObjectIndex = 0;
 
     public float SpawnHeight = 24f;
-    public float SpawnDistance = 0.02f;
+    public float SpawnDistance = 1f;
     public float SpawnDelay = 0.5f;
+    public float RandomRotation = 0f;
 
-    [Header("Cube Limit")]
+
+    [Header("Object Limit")]
     public int EcoSystemCap = 50;
 
     private Dictionary<int, float> nextSpawnTime =
         new Dictionary<int, float>();
 
-    private List<GameObject> spawnedOrganism =
+    private List<GameObject> _inEcosystem =
         new List<GameObject>();
 
     void Awake()
     {
-        soundManager = FindObjectOfType<SoundManager>();
+        soundManager = GetComponent<IPlayShortSound>();
+
         if (soundManager == null)
-        {
-            Debug.LogWarning("SoundManager not found in the scene.");
-        }
+            Debug.LogWarning("IPlayShortSound not found!");
     }
 
     void OnEnable()
@@ -69,9 +73,7 @@ public class TouchCheck : MonoBehaviour
                 if (Time.time >= nextSpawnTime[fingerID])
                 {
                     SpawnCube(touch.screenPosition);
-
-                    nextSpawnTime[fingerID] =
-                        Time.time + SpawnDelay;
+                    nextSpawnTime[fingerID] = Time.time + SpawnDelay;
                 }
             }
 
@@ -83,38 +85,94 @@ public class TouchCheck : MonoBehaviour
         }
     }
 
+    // Wordt aangeroepen door het andere script
+    public void SelectSpawnableObject(int index)
+    {
+        if (index < 0 || index >= OrganismList.Count)
+        {
+            Debug.LogWarning("Invalid spawn object index!");
+            return;
+        }
+
+        selectedObjectIndex = index;
+
+        Debug.Log("Selected: " + OrganismList[index].name);
+    }
+
     void SpawnCube(Vector2 screenPosition)
     {
-        if (MainCamera == null || CubePrefab == null)
+        _inEcosystem.RemoveAll(cube => cube == null);
+
+        if (MainCamera == null || OrganismList.Count == 0)
             return;
 
-        // Verwijder verwijzingen naar vernietigde cubes
-        spawnedOrganism.RemoveAll(cube => cube == null);
+        if (selectedObjectIndex >= OrganismList.Count ||
+            OrganismList[selectedObjectIndex] == null)
+            return;
 
-        // Controleer CubeCap
-        if (spawnedOrganism.Count >= EcoSystemCap)
+        if (_inEcosystem.Count >= EcoSystemCap)
             return;
 
         Ray ray = MainCamera.ScreenPointToRay(screenPosition);
 
         if (Physics.Raycast(ray, out RaycastHit hit))
         {
-            Vector3 spawnPosition =
-                new Vector3(
-                    hit.point.x,
-                    transform.position.y + SpawnHeight,
-                    hit.point.z
+            // Niet spawnen op bestaande organismen
+            if (IsSpawnedObject(hit.collider.transform))
+                return;
+
+            Vector3 spawnPosition = new Vector3(
+                hit.point.x,
+                transform.position.y + SpawnHeight,
+                hit.point.z
+            );
+
+            // Minimale afstand tussen spawned objects
+            foreach (GameObject organism in _inEcosystem)
+            {
+                Vector2 existingPosition = new Vector2(
+                    organism.transform.position.x,
+                    organism.transform.position.z
                 );
 
-            // Extra afstand vanaf het raakpunt
-            spawnPosition += hit.normal * SpawnDistance;
+                Vector2 newPosition = new Vector2(
+                    spawnPosition.x,
+                    spawnPosition.z
+                );
 
-            GameObject newCube = Instantiate(CubePrefab,spawnPosition,Quaternion.identity);
+                if (Vector2.Distance(existingPosition, newPosition) < SpawnDistance)
+                    return;
+            }
 
-            spawnedOrganism.Add(newCube);
+            Vector3 rotation = OrganismList[selectedObjectIndex].transform.rotation.eulerAngles;
+
+            rotation.z = Random.Range(0f, 360f);
+
+            GameObject newObject = Instantiate(
+                OrganismList[selectedObjectIndex],
+                spawnPosition,
+                Quaternion.Euler(rotation)
+            );
+
+            _inEcosystem.Add(newObject);
 
             soundManager?.PlayPop();
         }
+    }
+
+    bool IsSpawnedObject(Transform hitTransform)
+    {
+        foreach (GameObject organism in _inEcosystem)
+        {
+            if (organism == null)
+                continue;
+
+            if (hitTransform == organism.transform ||
+                hitTransform.IsChildOf(organism.transform))
+                return true;
+        }
+
+        return false;
     }
 
     void OnGUI()
@@ -126,7 +184,16 @@ public class TouchCheck : MonoBehaviour
 
         GUI.Label(
             new Rect(10, 40, 300, 30),
-            "Organisme: " + spawnedOrganism.Count + " / " + EcoSystemCap
+            "Organisme: " + _inEcosystem.Count + " / " + EcoSystemCap
         );
+
+        if (OrganismList.Count > 0 &&
+            selectedObjectIndex < OrganismList.Count)
+        {
+            GUI.Label(
+                new Rect(10, 70, 300, 30),
+                "Selected: " + OrganismList[selectedObjectIndex].name
+            );
+        }
     }
 }
