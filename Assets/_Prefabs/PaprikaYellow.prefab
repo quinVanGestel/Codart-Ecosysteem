@@ -18,7 +18,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6090498677451914903, guid: 53c2a5e2aa84c6841a2ed14054147dc4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.5358742
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6090498677451914903, guid: 53c2a5e2aa84c6841a2ed14054147dc4, type: 3}
       propertyPath: m_LocalPosition.z
@@ -54,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6903487077203158061, guid: 53c2a5e2aa84c6841a2ed14054147dc4, type: 3}
       propertyPath: m_Name
-      value: Paprika (3) Variant
+      value: PaprikaYellow
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
