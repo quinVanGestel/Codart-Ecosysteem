@@ -5,10 +5,10 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
-    path: Assets/Scenes/StableScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 0
+    path: Assets/Scenes/StableScene.unity
+    guid: ff02f4d93f72ef44e894741d7c0d3b31
+  - enabled: 1
     path: Assets/Scenes/TouchTable.unity
     guid: 6ff3390bec2e92a41a516f6932465f06
   m_configObjects:
