@@ -4,13 +4,14 @@ using UnityEngine.InputSystem.EnhancedTouch;
 using System.Collections.Generic;
 
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
+using UnityEngine.Playables;
 
 public class TouchCheck : MonoBehaviour
 {
     [Header("Touch")]
     public bool MouseAsTouch = true;
 
-    private IPlayShortSound soundManager;
+    private SoundManager soundManager;
 
     [Header("Object Spawning")]
     public Camera MainCamera;
@@ -36,10 +37,10 @@ public class TouchCheck : MonoBehaviour
 
     void Awake()
     {
-        soundManager = GetComponent<IPlayShortSound>();
+        soundManager = GetComponent<SoundManager>();
 
         if (soundManager == null)
-            Debug.LogWarning("IPlayShortSound not found!");
+            Debug.LogWarning("SoundManager not found!");
     }
 
     void OnEnable()
@@ -101,7 +102,7 @@ public class TouchCheck : MonoBehaviour
 
     void SpawnCube(Vector2 screenPosition)
     {
-        _inEcosystem.RemoveAll(cube => cube == null);
+        _inEcosystem.RemoveAll(obj => obj == null);
 
         if (MainCamera == null || OrganismList.Count == 0)
             return;
@@ -127,7 +128,7 @@ public class TouchCheck : MonoBehaviour
                 hit.point.z
             );
 
-            // Minimale afstand tussen spawned objects
+            // Minimale afstand tussen organismen
             foreach (GameObject organism in _inEcosystem)
             {
                 Vector2 existingPosition = new Vector2(
@@ -144,9 +145,10 @@ public class TouchCheck : MonoBehaviour
                     return;
             }
 
-            Vector3 rotation = OrganismList[selectedObjectIndex].transform.rotation.eulerAngles;
+            // Random Z rotation, X en Y behouden
+            Vector3 rotation = OrganismList[selectedObjectIndex].transform.eulerAngles;
 
-            rotation.z = Random.Range(0f, 360f);
+            rotation.z += Random.Range(-RandomRotation, RandomRotation);
 
             GameObject newObject = Instantiate(
                 OrganismList[selectedObjectIndex],
@@ -156,7 +158,7 @@ public class TouchCheck : MonoBehaviour
 
             _inEcosystem.Add(newObject);
 
-            soundManager?.PlayPop();
+            soundManager?.Placesfx(selectedObjectIndex);
         }
     }
 
