@@ -71,7 +71,7 @@ PrefabInstance:
     - target: {fileID: -5754084199372789682, guid: 2594d4bc23b5cea4d81011e81b55383b, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 271131481203588390, guid: 2f4f9b6ce60005f47b43a92c07b30cb6, type: 3}
+      objectReference: {fileID: 271131481203588390, guid: 2594d4bc23b5cea4d81011e81b55383b, type: 3}
     - target: {fileID: 919132149155446097, guid: 2594d4bc23b5cea4d81011e81b55383b, type: 3}
       propertyPath: m_Name
       value: Wolf
