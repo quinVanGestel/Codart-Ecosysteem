@@ -18,7 +18,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6090498677451914903, guid: 53c2a5e2aa84c6841a2ed14054147dc4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.5358742
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6090498677451914903, guid: 53c2a5e2aa84c6841a2ed14054147dc4, type: 3}
       propertyPath: m_LocalPosition.z
@@ -26,19 +26,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6090498677451914903, guid: 53c2a5e2aa84c6841a2ed14054147dc4, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.6532815
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6090498677451914903, guid: 53c2a5e2aa84c6841a2ed14054147dc4, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.6532815
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6090498677451914903, guid: 53c2a5e2aa84c6841a2ed14054147dc4, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.27059805
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6090498677451914903, guid: 53c2a5e2aa84c6841a2ed14054147dc4, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.27059805
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6090498677451914903, guid: 53c2a5e2aa84c6841a2ed14054147dc4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -54,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6903487077203158061, guid: 53c2a5e2aa84c6841a2ed14054147dc4, type: 3}
       propertyPath: m_Name
-      value: Paprika (2) Variant
+      value: PaprikaRed
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
