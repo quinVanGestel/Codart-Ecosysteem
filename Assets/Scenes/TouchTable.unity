@@ -265,7 +265,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7b9dfd5155549440873efd6b2f8c706, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrganismManager
-  touchCheck: {fileID: 1540309209}
+  _organismSpawner: {fileID: 1540309211}
 --- !u!1 &285704999
 GameObject:
   m_ObjectHideFlags: 0
@@ -384,14 +384,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 532899060}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13.53713, y: 73.7331, z: 57.43719}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -16.93581, y: -283.07745, z: 66.67855}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1027990676}
   - {fileID: 536980746}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1529482162}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &536980745
 GameObject:
@@ -582,9 +582,9 @@ Camera:
     height: 1
   near clip plane: 0.01
   far clip plane: 473.1
-  field of view: 47.870506
-  orthographic: 0
-  orthographic size: 5
+  field of view: 0.00001
+  orthographic: 1
+  orthographic size: 12.8
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -711,7 +711,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7b9dfd5155549440873efd6b2f8c706, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrganismManager
-  touchCheck: {fileID: 1540309209}
+  _organismSpawner: {fileID: 1540309211}
 --- !u!114 &877667836
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1597,7 +1597,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7b9dfd5155549440873efd6b2f8c706, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrganismManager
-  touchCheck: {fileID: 1540309209}
+  _organismSpawner: {fileID: 1540309211}
 --- !u!1 &1514661329
 GameObject:
   m_ObjectHideFlags: 0
@@ -1725,6 +1725,70 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &1523698002
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1523698003}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1523698003
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1523698002}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1529482162}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1529482161
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1529482162}
+  m_Layer: 0
+  m_Name: Managers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1529482162
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1529482161}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.39868, y: 356.81055, z: -9.24136}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 532899062}
+  - {fileID: 1523698003}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1540309204
 GameObject:
   m_ObjectHideFlags: 0
@@ -1739,6 +1803,8 @@ GameObject:
   - component: {fileID: 1540309205}
   - component: {fileID: 1540309209}
   - component: {fileID: 1540309210}
+  - component: {fileID: 1540309212}
+  - component: {fileID: 1540309211}
   m_Layer: 0
   m_Name: TouchTable
   m_TagString: Untagged
@@ -1834,7 +1900,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -1.1}
-  m_LocalScale: {x: 960, y: 1, z: 540}
+  m_LocalScale: {x: 60, y: 1, z: 30}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1852,16 +1918,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TouchCheck
   MouseAsTouch: 1
-  MainCamera: {fileID: 765812929}
-  OrganismList:
-  - {fileID: 6585047687376030915, guid: 5c712013fa32ce74096543c96887f259, type: 3}
-  - {fileID: 6594044649842518564, guid: f715a248270ebc043850110a7685c1e4, type: 3}
-  - {fileID: 2020003738821884414, guid: efa97a81d2184ae48b3bdb9b1dcb3ecd, type: 3}
-  SpawnHeight: 24
-  SpawnDistance: 0.1
   SpawnDelay: 0.5
-  RandomRotation: 0
-  EcoSystemCap: 100
+  DelayPerFinger: 0.25
 --- !u!114 &1540309210
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1876,6 +1934,94 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
   Plantsound: {fileID: 1027990675}
   CarnivoreSound: {fileID: 536980747}
+--- !u!114 &1540309211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1540309204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b01a4b504e79432408664bbf5efa77aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OrganismSpawner
+  _placementChecker: {fileID: 1540309212}
+  _soundManager: {fileID: 532899061}
+  OrganismList:
+  - {fileID: 6585047687376030915, guid: 5c712013fa32ce74096543c96887f259, type: 3}
+  - {fileID: 6594044649842518564, guid: f715a248270ebc043850110a7685c1e4, type: 3}
+  - {fileID: 2020003738821884414, guid: efa97a81d2184ae48b3bdb9b1dcb3ecd, type: 3}
+  SpawnHeight: 24
+  RandomRotation: 360
+  EcoSystemCap: 50
+--- !u!114 &1540309212
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1540309204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48921b600f1e05349be433aa6fece54e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlacementChecker
+  SpawnDistance: 1
+  UnPlaceableTag: UnPlaceable
+--- !u!1 &1911438687
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1911438689}
+  - component: {fileID: 1911438688}
+  m_Layer: 0
+  m_Name: Unplaceable
+  m_TagString: UnPlaceable
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!65 &1911438688
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1911438687}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &1911438689
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1911438687}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7114601, y: 0, z: 0, w: 0.70272654}
+  m_LocalPosition: {x: 0.19311646, y: 357.34445, z: -8.710695}
+  m_LocalScale: {x: 16.0809, y: 2.6991801, z: 1.1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1885,4 +2031,5 @@ SceneRoots:
   - {fileID: 1540309208}
   - {fileID: 1208958391}
   - {fileID: 285705002}
-  - {fileID: 532899062}
+  - {fileID: 1911438689}
+  - {fileID: 1529482162}
