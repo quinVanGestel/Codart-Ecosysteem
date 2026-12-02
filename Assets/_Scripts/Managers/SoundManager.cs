@@ -1,22 +1,39 @@
 using UnityEngine;
-
-public interface IPlayShortSound
+using UnityEngine.Playables;
+public class SoundManager : MonoBehaviour
 {
-    void PlayPop();
-}
+    [Header("Plant Sounds")]
+    public AudioSource Plantsound;
 
-public class SoundManager : MonoBehaviour, IPlayShortSound
-{
-    public AudioSource Placesound;
+    [Header("Carnivore Sounds")]
+    public AudioSource CarnivoreSound;
 
-    public void PlayPop()
+    public void Placesfx(int organismIndex)
     {
-        if (Placesound == null || Placesound.clip == null)
+        // Carrot (0) en Paprika (1)
+        if (organismIndex == 0 || organismIndex == 1)
         {
-            Debug.LogWarning("Pop AudioSource or clip is missing!");
-            return;
+            if (Plantsound != null && Plantsound.clip != null)
+            {
+                Plantsound.PlayOneShot(Plantsound.clip);
+            }
+            else
+            {
+                Debug.LogWarning("Plantsound is missing!");
+            }
         }
 
-        Placesound.PlayOneShot(Placesound.clip);
+        // Wolf (2)
+        else if (organismIndex == 2)
+        {
+            if (CarnivoreSound != null && CarnivoreSound.clip != null)
+            {
+                CarnivoreSound.PlayOneShot(CarnivoreSound.clip);
+            }
+            else
+            {
+                Debug.LogWarning("CarnivoreSound is missing!");
+            }
+        }
     }
 }
