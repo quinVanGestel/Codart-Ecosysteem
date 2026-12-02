@@ -84,7 +84,7 @@ public class Sun : MonoBehaviour
             return;
         }
 
-        sunRayableObject.ReceiveEnergy(_energyPerRay);
+        sunRayableObject.ReceiveSunRay(_energyPerRay);
     }
 
 
