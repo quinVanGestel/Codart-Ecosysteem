@@ -1,10 +1,10 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.EnhancedTouch;
 using System.Collections.Generic;
 
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
-using UnityEngine.Playables;
 
 public class TouchCheck : MonoBehaviour
 {
@@ -22,9 +22,13 @@ public class TouchCheck : MonoBehaviour
 
     public float SpawnHeight = 24f;
     public float SpawnDistance = 1f;
-    public float SpawnDelay = 0.5f;
-    public float RandomRotation = 0f;
 
+    [Header("Spawn Delay")]
+    public float SpawnDelay = 0.25f;
+    public float DelayPerFinger = 0.25f;
+
+    [Header("Random Rotation")]
+    public float RandomRotation = 360f;
 
     [Header("Object Limit")]
     public int EcoSystemCap = 50;
@@ -61,6 +65,12 @@ public class TouchCheck : MonoBehaviour
 
     void Update()
     {
+        int activeFingerCount = Touch.activeTouches.Count;
+
+        // Meer vingers = langere spawn delay
+        float currentSpawnDelay =
+            SpawnDelay + Mathf.Max(0, activeFingerCount - 1) * DelayPerFinger;
+
         foreach (var touch in Touch.activeTouches)
         {
             int fingerID = touch.finger.index;
@@ -74,7 +84,9 @@ public class TouchCheck : MonoBehaviour
                 if (Time.time >= nextSpawnTime[fingerID])
                 {
                     SpawnCube(touch.screenPosition);
-                    nextSpawnTime[fingerID] = Time.time + SpawnDelay;
+
+                    nextSpawnTime[fingerID] =
+                        Time.time + currentSpawnDelay;
                 }
             }
 
@@ -86,7 +98,6 @@ public class TouchCheck : MonoBehaviour
         }
     }
 
-    // Wordt aangeroepen door het andere script
     public void SelectSpawnableObject(int index)
     {
         if (index < 0 || index >= OrganismList.Count)
@@ -118,7 +129,6 @@ public class TouchCheck : MonoBehaviour
 
         if (Physics.Raycast(ray, out RaycastHit hit))
         {
-            // Niet spawnen op bestaande organismen
             if (IsSpawnedObject(hit.collider.transform))
                 return;
 
@@ -128,7 +138,6 @@ public class TouchCheck : MonoBehaviour
                 hit.point.z
             );
 
-            // Minimale afstand tussen organismen
             foreach (GameObject organism in _inEcosystem)
             {
                 Vector2 existingPosition = new Vector2(
@@ -145,10 +154,11 @@ public class TouchCheck : MonoBehaviour
                     return;
             }
 
-            // Random Z rotation, X en Y behouden
-            Vector3 rotation = OrganismList[selectedObjectIndex].transform.eulerAngles;
+            // Originele X en Z behouden, Y randomiseren
+            Vector3 rotation =
+                OrganismList[selectedObjectIndex].transform.eulerAngles;
 
-            rotation.z += Random.Range(-RandomRotation, RandomRotation);
+            rotation.y += Random.Range(0f, RandomRotation);
 
             GameObject newObject = Instantiate(
                 OrganismList[selectedObjectIndex],
