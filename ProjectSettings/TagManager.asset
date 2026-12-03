@@ -8,6 +8,7 @@ TagManager:
   - UnPlaceable
   - TouchTable
   - Plants
+  - Animals
   layers:
   - Default
   - TransparentFX

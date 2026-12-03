@@ -1,19 +1,18 @@
 
 using UnityEngine;
+using System.Collections;
 
 public class HerbivoreTest : MonoBehaviour
 {
-    private OrganismSpawner organismSpawner;
-
     [Header("Movement")]
     public float MoveSpeed = 3f;
     public float RotationSpeed = 5f;
 
     private GameObject _plant;
+    private bool isEating;
 
     void Start()
     {
-        organismSpawner = GetComponent<OrganismSpawner>();
         GetPlantWithTag();
     }
 
@@ -39,14 +38,14 @@ public class HerbivoreTest : MonoBehaviour
         }
 
         if (_plant == null)
-        {
             Debug.Log("No plants found!");
-        }
     }
 
     void Update()
     {
-        // Zoek opnieuw als de huidige plant niet meer bestaat
+        if (isEating)
+            return;
+
         if (_plant == null)
         {
             GetPlantWithTag();
@@ -58,9 +57,6 @@ public class HerbivoreTest : MonoBehaviour
 
     void RightRotation()
     {
-        if (_plant == null)
-            return;
-
         Vector3 direction = _plant.transform.position - transform.position;
         direction.y = 0f;
 
@@ -75,27 +71,36 @@ public class HerbivoreTest : MonoBehaviour
             );
         }
 
+        Vector3 targetPosition = _plant.transform.position;
+        targetPosition.y = transform.position.y;
+
         transform.position = Vector3.MoveTowards(
             transform.position,
-            _plant.transform.position,
+            targetPosition,
             MoveSpeed * Time.deltaTime
         );
     }
 
     void OnCollisionEnter(Collision collision)
     {
-        if (CompareTag("Plants"))
-        {
-            Invoke(nameof(EatHealthy), 3f);
-            EatHealthy(collision);
-            // Zoek direct een nieuwe dichtstbijzijnde plant
-            _plant = null;
-            GetPlantWithTag();
-        }
+        if (isEating || !collision.gameObject.CompareTag("Plants"))
+            return;
+
+        StartCoroutine(EatPlant(collision.gameObject));
     }
 
-    void EatHealthy(Collision collision)
+    IEnumerator EatPlant(GameObject plant)
     {
-        Destroy(collision.gameObject);
+        isEating = true;
+        _plant = null;
+
+        yield return new WaitForSeconds(3f);
+
+        if (plant != null)
+            Destroy(plant);
+
+        isEating = false;
+
+        GetPlantWithTag();
     }
 }
