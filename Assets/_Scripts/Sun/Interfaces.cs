@@ -4,5 +4,4 @@ namespace Interfaces
     {
         public abstract void ReceiveSunRay(float energy);
     }
-
 }
