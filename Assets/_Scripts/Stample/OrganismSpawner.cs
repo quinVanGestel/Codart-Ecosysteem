@@ -82,6 +82,13 @@ public class OrganismSpawner : MonoBehaviour
 
         _inEcosystem.Add(newObject);
 
+        HerbivoreTest[] herbivores = FindObjectsOfType<HerbivoreTest>();
+
+        foreach (HerbivoreTest herbivore in herbivores)
+        {
+            herbivore.GetPlantWithTag();
+        }
+
         _soundManager?.Placesfx(selectedObjectIndex);
     }
 
