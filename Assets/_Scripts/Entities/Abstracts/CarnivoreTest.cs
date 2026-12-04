@@ -8,11 +8,17 @@ public class CarnivoreTest : MonoBehaviour
     public float MoveSpeed = 3f;
     public float RotationSpeed = 5f;
 
+    [Header("Eating")]
+    public float MinEatingTime = 1f;
+    public float MaxEatingTime = 5f;
+
     private GameObject _animal;
     private bool isEating;
+    private SoundManager _soundManager;
 
     void Start()
     {
+        _soundManager = GameObject.FindWithTag("SoundManager").GetComponent<SoundManager>();
         GetAnimalWithTag();
     }
 
@@ -25,16 +31,11 @@ public class CarnivoreTest : MonoBehaviour
 
         foreach (GameObject animal in animals)
         {
-            // Niet zichzelf selecteren
             if (animal == gameObject)
                 continue;
 
-            // Alleen organismen met een HerbivoreTest of CarnivoreTest
-            bool isOrganism =
-                animal.GetComponent<HerbivoreTest>() != null ||
-                animal.GetComponent<CarnivoreTest>() != null;
-
-            if (!isOrganism)
+            // Alleen organismen met een herbivore of carnivore script
+            if (animal.GetComponent<CarnivoreTest>() == null)
                 continue;
 
             float distance = Vector3.Distance(
@@ -48,9 +49,6 @@ public class CarnivoreTest : MonoBehaviour
                 _animal = animal;
             }
         }
-
-        if (_animal == null)
-            Debug.Log("No valid organism found!");
     }
 
     void Update()
@@ -59,6 +57,13 @@ public class CarnivoreTest : MonoBehaviour
             return;
 
         if (_animal == null)
+        {
+            GetAnimalWithTag();
+            return;
+        }
+
+        // Controleer of het doel nog bestaat
+        if (!_animal)
         {
             GetAnimalWithTag();
             return;
@@ -93,27 +98,23 @@ public class CarnivoreTest : MonoBehaviour
         );
     }
 
-    void OnCollisionEnter(Collision collision)
+    void OnTriggerEnter(Collider other)
     {
         if (isEating)
             return;
 
-        GameObject animal = collision.gameObject;
+        GameObject target = other.transform.root.gameObject;
 
-        if (!animal.CompareTag("Animals"))
+        if (target == gameObject)
             return;
 
-        if (animal == gameObject)
+        if (target.CompareTag("Animals") == false)
             return;
 
-        bool isOrganism =
-            animal.GetComponent<HerbivoreTest>() != null ||
-            animal.GetComponent<CarnivoreTest>() != null;
-
-        if (!isOrganism)
+        if (target.GetComponent<CarnivoreTest>() == null)
             return;
 
-        StartCoroutine(EatAnimal(animal));
+        StartCoroutine(EatAnimal(target));
     }
 
     IEnumerator EatAnimal(GameObject animal)
@@ -121,15 +122,24 @@ public class CarnivoreTest : MonoBehaviour
         isEating = true;
         _animal = null;
 
-        float delay = 3f + Random.Range(1f, 5f);
+        float eatingTime = Random.Range(MinEatingTime, MaxEatingTime);
 
-        yield return new WaitForSeconds(delay);
+        yield return new WaitForSeconds(eatingTime);
 
         if (animal != null)
+        {
             Destroy(animal);
+            EatingUp();
+        }
 
         isEating = false;
 
         GetAnimalWithTag();
+    }
+
+    private void EatingUp()
+    {
+        if (_soundManager != null)
+            _soundManager.EatAnimals();
     }
 }

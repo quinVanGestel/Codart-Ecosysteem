@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2534447967018781418}
   - component: {fileID: 5777826030047981343}
-  - component: {fileID: 4324465163049763914}
   m_Layer: 0
   m_Name: Mouth
   m_TagString: Animals
@@ -48,7 +47,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -56,20 +55,6 @@ CapsuleCollider:
   m_Height: 0.5
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &4324465163049763914
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8136586131532241616}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f62db92518d8f9945b774e6e7b9c9a83, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarnivoreTest
-  MoveSpeed: 3
-  RotationSpeed: 5
 --- !u!1001 &1209523690329162927
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -161,7 +146,7 @@ PrefabInstance:
       addedObject: {fileID: 3668524681924561372}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2594d4bc23b5cea4d81011e81b55383b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: -5016958135587312286}
+      addedObject: {fileID: 5604458255228433415}
   m_SourcePrefab: {fileID: 100100000, guid: 2594d4bc23b5cea4d81011e81b55383b, type: 3}
 --- !u!4 &1676374930918220612 stripped
 Transform:
@@ -219,9 +204,9 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.0278337, y: 0.1363002, z: 1.396944}
-  m_Center: {x: 0.006156683, y: -0.78306943, z: 0.32015383}
---- !u!114 &-5016958135587312286
+  m_Size: {x: 1.0278337, y: 1.3770899, z: 1.396944}
+  m_Center: {x: 0.006156683, y: -0.1626746, z: 0.32015383}
+--- !u!114 &5604458255228433415
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -230,8 +215,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 2020003738821884414}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f62db92518d8f9945b774e6e7b9c9a83, type: 3}
+  m_Script: {fileID: 11500000, guid: 38aba14b7553aed46bed8016880f5350, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarnivoreTest
+  m_EditorClassIdentifier: Assembly-CSharp::HerbivoreTest
   MoveSpeed: 3
   RotationSpeed: 5
+  MinEatingTime: 1
+  MaxEatingTime: 5
