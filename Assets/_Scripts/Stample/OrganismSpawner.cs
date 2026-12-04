@@ -8,8 +8,12 @@ public class OrganismSpawner : MonoBehaviour
     [SerializeField] private PlacementChecker _placementChecker;
     [SerializeField] private SoundManager _soundManager;
 
-    [Header("Organisms")]
-    public List<GameObject> OrganismList = new List<GameObject>();
+    [Header("Organism Lists")]
+    public List<GameObject> Plants = new List<GameObject>();
+    public List<GameObject> MeatEaters = new List<GameObject>();
+    public List<GameObject> PlantEaters = new List<GameObject>();
+
+    private List<GameObject> selectedList;
     private int selectedObjectIndex = 0;
 
     [Header("Spawning")]
@@ -23,15 +27,34 @@ public class OrganismSpawner : MonoBehaviour
 
     private List<GameObject> _inEcosystem = new List<GameObject>();
 
-    public void SelectSpawnableObject(int index)
+    public void SelectSpawnableObject(int index, string type)
     {
-        if (index < 0 || index >= OrganismList.Count)
+        switch (type)
+        {
+            case "Plants":
+                selectedList = Plants;
+                break;
+
+            case "MeatEaters":
+                selectedList = MeatEaters;
+                break;
+
+            case "PlantEaters":
+                selectedList = PlantEaters;
+                break;
+
+            default:
+                Debug.LogWarning("Invalid organism type: " + type);
+                return;
+        }
+
+        if (index < 0 || index >= selectedList.Count)
         {
             Debug.LogWarning("Invalid spawn object index!");
             return;
         }
 
-        if (OrganismList[index] == null)
+        if (selectedList[index] == null)
         {
             Debug.LogWarning("Selected organism is null!");
             return;
@@ -39,18 +62,18 @@ public class OrganismSpawner : MonoBehaviour
 
         selectedObjectIndex = index;
 
-        Debug.Log("Selected: " + OrganismList[index].name);
+        Debug.Log("Selected: " + selectedList[index].name + " | Type: " + type);
     }
 
     public void SpawnAt(Vector2 screenPosition)
     {
         _inEcosystem.RemoveAll(obj => obj == null);
 
-        if (OrganismList.Count == 0)
+        if (selectedList == null || selectedList.Count == 0)
             return;
 
-        if (selectedObjectIndex >= OrganismList.Count ||
-            OrganismList[selectedObjectIndex] == null)
+        if (selectedObjectIndex >= selectedList.Count ||
+            selectedList[selectedObjectIndex] == null)
             return;
 
         if (_inEcosystem.Count >= EcoSystemCap)
@@ -63,19 +86,15 @@ public class OrganismSpawner : MonoBehaviour
             screenPosition,
             _inEcosystem,
             out Vector3 spawnPosition))
-        {
             return;
-        }
 
         spawnPosition.y = transform.position.y + SpawnHeight;
 
-        Vector3 rotation =
-            OrganismList[selectedObjectIndex].transform.eulerAngles;
-
+        Vector3 rotation = selectedList[selectedObjectIndex].transform.eulerAngles;
         rotation.y += Random.Range(0f, RandomRotation);
 
         GameObject newObject = Instantiate(
-            OrganismList[selectedObjectIndex],
+            selectedList[selectedObjectIndex],
             spawnPosition,
             Quaternion.Euler(rotation)
         );
@@ -105,12 +124,13 @@ public class OrganismSpawner : MonoBehaviour
             "Organisms: " + GetOrganismCount() + " / " + EcoSystemCap
         );
 
-        if (OrganismList.Count > 0 &&
-            selectedObjectIndex < OrganismList.Count)
+        if (selectedList != null &&
+            selectedObjectIndex < selectedList.Count &&
+            selectedList[selectedObjectIndex] != null)
         {
             GUI.Label(
                 new Rect(10, 70, 300, 30),
-                "Selected: " + OrganismList[selectedObjectIndex].name
+                "Selected: " + selectedList[selectedObjectIndex].name
             );
         }
     }

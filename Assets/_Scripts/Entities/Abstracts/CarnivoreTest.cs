@@ -35,7 +35,7 @@ public class CarnivoreTest : MonoBehaviour
                 continue;
 
             // Alleen organismen met een herbivore of carnivore script
-            if (animal.GetComponent<CarnivoreTest>() == null)
+            if (animal.GetComponent<CarnivoreTest>() == null && animal.GetComponent<HerbivoreTest>() == null)
                 continue;
 
             float distance = Vector3.Distance(
@@ -111,7 +111,7 @@ public class CarnivoreTest : MonoBehaviour
         if (target.CompareTag("Animals") == false)
             return;
 
-        if (target.GetComponent<CarnivoreTest>() == null)
+        if (target.GetComponent<CarnivoreTest>() == null && target.GetComponent<HerbivoreTest>() == null)
             return;
 
         StartCoroutine(EatAnimal(target));
