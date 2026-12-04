@@ -1826,63 +1826,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlacementChecker
   SpawnDistance: 1
   UnPlaceableTag: UnPlaceable
---- !u!1001 &1547322710
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 5776175858829891193, guid: 5c712013fa32ce74096543c96887f259, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -1.91
-      objectReference: {fileID: 0}
-    - target: {fileID: 5776175858829891193, guid: 5c712013fa32ce74096543c96887f259, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 23.13
-      objectReference: {fileID: 0}
-    - target: {fileID: 5776175858829891193, guid: 5c712013fa32ce74096543c96887f259, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -1.13
-      objectReference: {fileID: 0}
-    - target: {fileID: 5776175858829891193, guid: 5c712013fa32ce74096543c96887f259, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5776175858829891193, guid: 5c712013fa32ce74096543c96887f259, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5776175858829891193, guid: 5c712013fa32ce74096543c96887f259, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5776175858829891193, guid: 5c712013fa32ce74096543c96887f259, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5776175858829891193, guid: 5c712013fa32ce74096543c96887f259, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5776175858829891193, guid: 5c712013fa32ce74096543c96887f259, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5776175858829891193, guid: 5c712013fa32ce74096543c96887f259, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6585047687376030915, guid: 5c712013fa32ce74096543c96887f259, type: 3}
-      propertyPath: m_Name
-      value: CarrotPatch
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 5c712013fa32ce74096543c96887f259, type: 3}
 --- !u!1 &1633654121
 GameObject:
   m_ObjectHideFlags: 0
@@ -2037,4 +1980,3 @@ SceneRoots:
   - {fileID: 1911438689}
   - {fileID: 1529482162}
   - {fileID: 2011015633}
-  - {fileID: 1547322710}
