@@ -15,10 +15,15 @@ public class CarnivoreTest : MonoBehaviour
     private GameObject _animal;
     private bool isEating;
     private SoundManager _soundManager;
+    private Patrol patrol;
 
     void Start()
     {
-        _soundManager = GameObject.FindWithTag("SoundManager").GetComponent<SoundManager>();
+        _soundManager = GameObject.FindWithTag("SoundManager")
+            ?.GetComponent<SoundManager>();
+
+        patrol = GetComponent<Patrol>();
+
         GetAnimalWithTag();
     }
 
@@ -34,9 +39,9 @@ public class CarnivoreTest : MonoBehaviour
             if (animal == gameObject)
                 continue;
 
-            // Alleen organismen met een herbivore of carnivore script
-            if (animal.GetComponent<CarnivoreTest>() == null && animal.GetComponent<HerbivoreTest>() == null)
+            if (animal.GetComponent<CarnivoreTest>() == null && animal.GetComponent<HerbivoreTest>() == null) { 
                 continue;
+        }
 
             float distance = Vector3.Distance(
                 transform.position,
@@ -48,6 +53,12 @@ public class CarnivoreTest : MonoBehaviour
                 closestDistance = distance;
                 _animal = animal;
             }
+        }
+
+        // Patrouilleren als er geen dier gevonden is
+        if (patrol != null)
+        {
+            patrol.enabled = _animal == null;
         }
     }
 
@@ -62,7 +73,6 @@ public class CarnivoreTest : MonoBehaviour
             return;
         }
 
-        // Controleer of het doel nog bestaat
         if (!_animal)
         {
             GetAnimalWithTag();
@@ -106,13 +116,18 @@ public class CarnivoreTest : MonoBehaviour
         GameObject target = other.transform.root.gameObject;
 
         if (target == gameObject)
+        {
             return;
-
-        if (target.CompareTag("Animals") == false)
+        }
+        if (!target.CompareTag("Animals"))
+        {
             return;
+        }
 
         if (target.GetComponent<CarnivoreTest>() == null && target.GetComponent<HerbivoreTest>() == null)
+        {
             return;
+        }
 
         StartCoroutine(EatAnimal(target));
     }
@@ -121,6 +136,11 @@ public class CarnivoreTest : MonoBehaviour
     {
         isEating = true;
         _animal = null;
+
+        if (patrol != null)
+        {
+            patrol.enabled = false;
+        }
 
         float eatingTime = Random.Range(MinEatingTime, MaxEatingTime);
 
