@@ -13,8 +13,8 @@ public class OrganismSpawner : MonoBehaviour
     public List<GameObject> MeatEaters = new List<GameObject>();
     public List<GameObject> PlantEaters = new List<GameObject>();
 
-    private List<GameObject> selectedList;
-    private int selectedObjectIndex = 0;
+    private GameObject selectedPrefab;
+    private int selectedObjectIndex = -1;
 
     [Header("Spawning")]
     public float SpawnHeight = 24f;
@@ -29,18 +29,20 @@ public class OrganismSpawner : MonoBehaviour
 
     public void SelectSpawnableObject(int index, string type)
     {
+        List<GameObject> list = null;
+
         switch (type)
         {
             case "Plants":
-                selectedList = Plants;
+                list = Plants;
                 break;
 
             case "MeatEaters":
-                selectedList = MeatEaters;
+                list = MeatEaters;
                 break;
 
             case "PlantEaters":
-                selectedList = PlantEaters;
+                list = PlantEaters;
                 break;
 
             default:
@@ -48,39 +50,33 @@ public class OrganismSpawner : MonoBehaviour
                 return;
         }
 
-        if (index < 0 || index >= selectedList.Count)
+        if (index < 0 || index >= list.Count || list[index] == null)
         {
             Debug.LogWarning("Invalid spawn object index!");
             return;
         }
 
-        if (selectedList[index] == null)
-        {
-            Debug.LogWarning("Selected organism is null!");
-            return;
-        }
-
+        selectedPrefab = list[index];
         selectedObjectIndex = index;
 
-        Debug.Log("Selected: " + selectedList[index].name + " | Type: " + type);
+        Debug.Log("Selected: " + selectedPrefab.name);
     }
 
     public void SpawnAt(Vector2 screenPosition)
     {
         _inEcosystem.RemoveAll(obj => obj == null);
 
-        if (selectedList == null || selectedList.Count == 0)
-            return;
-
-        if (selectedObjectIndex >= selectedList.Count ||
-            selectedList[selectedObjectIndex] == null)
+        if (selectedPrefab == null)
             return;
 
         if (_inEcosystem.Count >= EcoSystemCap)
             return;
 
         if (_placementChecker == null)
+        {
+            Debug.LogWarning("PlacementChecker missing!");
             return;
+        }
 
         if (!_placementChecker.TryGetPlacement(
             screenPosition,
@@ -90,25 +86,19 @@ public class OrganismSpawner : MonoBehaviour
 
         spawnPosition.y = transform.position.y + SpawnHeight;
 
-        Vector3 rotation = selectedList[selectedObjectIndex].transform.eulerAngles;
+        Vector3 rotation = selectedPrefab.transform.eulerAngles;
         rotation.y += Random.Range(0f, RandomRotation);
 
         GameObject newObject = Instantiate(
-            selectedList[selectedObjectIndex],
+            selectedPrefab,
             spawnPosition,
             Quaternion.Euler(rotation)
         );
 
         _inEcosystem.Add(newObject);
 
-        CarnivoreTest[] carnivores = FindObjectsOfType<CarnivoreTest>();
-
-        foreach (CarnivoreTest carnivore in carnivores)
-        {
-            carnivore.GetAnimalWithTag();
-        }
-
-        _soundManager?.Placesfx(selectedObjectIndex);
+        if (_soundManager != null)
+            _soundManager.Placesfx(selectedObjectIndex);
     }
 
     public int GetOrganismCount()
@@ -124,13 +114,11 @@ public class OrganismSpawner : MonoBehaviour
             "Organisms: " + GetOrganismCount() + " / " + EcoSystemCap
         );
 
-        if (selectedList != null &&
-            selectedObjectIndex < selectedList.Count &&
-            selectedList[selectedObjectIndex] != null)
+        if (selectedPrefab != null)
         {
             GUI.Label(
                 new Rect(10, 70, 300, 30),
-                "Selected: " + selectedList[selectedObjectIndex].name
+                "Selected: " + selectedPrefab.name
             );
         }
     }
