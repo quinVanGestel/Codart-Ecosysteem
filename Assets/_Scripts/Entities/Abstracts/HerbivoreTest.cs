@@ -13,7 +13,7 @@ public class HerbivoreTest : MonoBehaviour
     public float MaxEatingTime = 5f;
 
     private GameObject _plant;
-    private bool isEating;
+    public bool IsEating;
     private SoundManager _soundManager;
 
     void Start()
@@ -50,7 +50,7 @@ public class HerbivoreTest : MonoBehaviour
 
     void Update()
     {
-        if (isEating)
+        if (IsEating)
             return;
 
         if (_plant == null)
@@ -90,7 +90,7 @@ public class HerbivoreTest : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (isEating)
+        if (IsEating)
             return;
 
         GameObject target = other.transform.root.gameObject;
@@ -106,7 +106,7 @@ public class HerbivoreTest : MonoBehaviour
 
     IEnumerator EatPlant(GameObject plant)
     {
-        isEating = true;
+        IsEating = true;
         _plant = null;
 
         float eatingTime = Random.Range(MinEatingTime, MaxEatingTime);
@@ -115,11 +115,28 @@ public class HerbivoreTest : MonoBehaviour
 
         if (plant != null)
         {
-            Destroy(plant);
+            PaprikaGrowing paprika = plant.GetComponent<PaprikaGrowing>();
+
+            if (paprika != null)
+            {
+                if (paprika.GrowthStage > 0)
+                {
+                    paprika.GrowthStage--;
+                }
+                else
+                {
+                    Destroy(plant);
+                }
+            }
+            else
+            {
+                Destroy(plant);
+            }
+
             EatingUp();
         }
 
-        isEating = false;
+        IsEating = false;
 
         GetPlantWithTag();
     }

@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 7dc41cabfc0def343b89ee52b871fbeb, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -1015,14 +1015,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.3962264, g: 0.3962264, b: 0.3962264, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3307071744728069770, guid: 6b1cd72edca801e43b1da2d64e638767, type: 3}
+  m_Sprite: {fileID: -3081510232370302416, guid: 2d3bcf36ad631e64db0dd84cfb88f47e, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1830,7 +1830,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.9641509, b: 0.9641509, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2140,7 +2140,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
   Plantsound: {fileID: 1027990675}
-  EatSound: {fileID: 0}
+  EatSound: {fileID: 536980747}
 --- !u!114 &1540309211
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2156,8 +2156,9 @@ MonoBehaviour:
   _placementChecker: {fileID: 1540309212}
   _soundManager: {fileID: 532899061}
   Plants:
-  - {fileID: 6594044649842518564, guid: f715a248270ebc043850110a7685c1e4, type: 3}
+  - {fileID: 1782074566039578008, guid: 7234ea88d2c4f944181ce5187f865015, type: 3}
   - {fileID: 6585047687376030915, guid: 5c712013fa32ce74096543c96887f259, type: 3}
+  - {fileID: 4546604446505577018, guid: f39aed46b5a1ead46bfaf3dfc3a7b804, type: 3}
   MeatEaters:
   - {fileID: 2020003738821884414, guid: efa97a81d2184ae48b3bdb9b1dcb3ecd, type: 3}
   PlantEaters:
@@ -2304,7 +2305,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1990429547
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2337,8 +2338,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrganismManager
   _organismSpawner: {fileID: 1540309211}
-  Index: 0
-  Type: 
+  Index: 2
+  Type: Plants
 --- !u!114 &1990429549
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2385,7 +2386,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1990429548}
         m_TargetAssemblyTypeName: OrganismManager, Assembly-CSharp
-        m_MethodName: Carrot
+        m_MethodName: SelectOrganism
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2415,7 +2416,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4869258813142698321, guid: 81d3165238093944ea106c3e4f23ec14, type: 3}
+  m_Sprite: {fileID: 3170711754402647736, guid: 5e51278ff52e5c447a0a2ed3495bc3c8, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2468,6 +2469,63 @@ Transform:
   - {fileID: 895076405}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &2121074140011578936
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1436898750113808162, guid: 7234ea88d2c4f944181ce5187f865015, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.6195579
+      objectReference: {fileID: 0}
+    - target: {fileID: 1436898750113808162, guid: 7234ea88d2c4f944181ce5187f865015, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.000000018339023
+      objectReference: {fileID: 0}
+    - target: {fileID: 1436898750113808162, guid: 7234ea88d2c4f944181ce5187f865015, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.2995553
+      objectReference: {fileID: 0}
+    - target: {fileID: 1436898750113808162, guid: 7234ea88d2c4f944181ce5187f865015, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1436898750113808162, guid: 7234ea88d2c4f944181ce5187f865015, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1436898750113808162, guid: 7234ea88d2c4f944181ce5187f865015, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1436898750113808162, guid: 7234ea88d2c4f944181ce5187f865015, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1436898750113808162, guid: 7234ea88d2c4f944181ce5187f865015, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1436898750113808162, guid: 7234ea88d2c4f944181ce5187f865015, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1436898750113808162, guid: 7234ea88d2c4f944181ce5187f865015, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1782074566039578008, guid: 7234ea88d2c4f944181ce5187f865015, type: 3}
+      propertyPath: m_Name
+      value: Paprika_Plant
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7234ea88d2c4f944181ce5187f865015, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -2483,3 +2541,4 @@ SceneRoots:
   - {fileID: 2011015633}
   - {fileID: 911910839}
   - {fileID: 489667649}
+  - {fileID: 2121074140011578936}
