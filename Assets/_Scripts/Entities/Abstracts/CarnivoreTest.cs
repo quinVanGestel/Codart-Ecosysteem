@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 
 public class CarnivoreTest : MonoBehaviour
 {
@@ -10,9 +11,8 @@ public class CarnivoreTest : MonoBehaviour
 
     [Header("Detection")]
     public float DetectionRange = 10f;
-    public float DetectionRadius = 1f;
-    public float EatDistance = 1f;
-    public LayerMask DetectionLayers = ~0;
+    public float EatDistance = 0.5f;
+    public float SearchInterval = 0.5f;
 
     [Header("Eating")]
     public float MinEatingTime = 1f;
@@ -22,14 +22,15 @@ public class CarnivoreTest : MonoBehaviour
     private bool isEating;
 
     private SoundManager _soundManager;
-    private Patrol _patrol;
+    private float _searchTimer;
+
+    private static HashSet<GameObject> claimedAnimals =
+        new HashSet<GameObject>();
 
     void Start()
     {
         _soundManager = GameObject.FindWithTag("SoundManager")
             ?.GetComponent<SoundManager>();
-
-        _patrol = GetComponent<Patrol>();
     }
 
     void Update()
@@ -39,66 +40,159 @@ public class CarnivoreTest : MonoBehaviour
 
         if (_animal == null)
         {
-            SearchForAnimal();
+            ReleaseAnimal();
+
+            _searchTimer -= Time.deltaTime;
+
+            if (_searchTimer <= 0f)
+            {
+                SearchForAnimal();
+                _searchTimer = SearchInterval;
+            }
+
             return;
         }
 
-        if (!_animal)
+        if (GetAnimalDistance(_animal) <= EatDistance)
         {
-            _animal = null;
+            StartCoroutine(EatAnimal(_animal));
             return;
         }
 
         MoveToAnimal();
-
-        if (Vector3.Distance(transform.position, _animal.transform.position) <= EatDistance)
-        {
-            StartCoroutine(EatAnimal(_animal));
-        }
     }
-
 
     void SearchForAnimal()
     {
-        Vector3 origin = transform.position + Vector3.up * 0.5f;
+        GameObject[] animals =
+            GameObject.FindGameObjectsWithTag("Animals");
 
-        if (Physics.SphereCast(
-            origin,
-            DetectionRadius,
-            transform.forward,
-            out RaycastHit hit,
-            DetectionRange,
-            DetectionLayers,
-            QueryTriggerInteraction.Collide))
+        claimedAnimals.RemoveWhere(animal => animal == null);
+
+        float closestDistance = DetectionRange;
+        GameObject closestAnimal = null;
+
+        foreach (GameObject animal in animals)
         {
-            GameObject target = hit.collider.transform.root.gameObject;
+            if (animal == null)
+                continue;
 
-            if (target == gameObject)
-                return;
+            CarnivoreTest carnivore =
+                animal.GetComponentInChildren<CarnivoreTest>();
 
-            if (!target.CompareTag("Animals"))
-                return;
+            HerbivoreTest herbivore =
+                animal.GetComponentInChildren<HerbivoreTest>();
 
-            if (target.GetComponent<CarnivoreTest>() == null &&
-                target.GetComponent<HerbivoreTest>() == null)
-                return;
+            // Geen andere dieren zonder eet-script.
+            if (carnivore == null && herbivore == null)
+                continue;
 
-            _animal = target;
+            // Nooit jezelf eten.
+            if (carnivore == this)
+                continue;
 
-            if (_patrol != null)
-                _patrol.enabled = false;
+            if (herbivore != null &&
+                herbivore.gameObject == gameObject)
+                continue;
+
+            // Niet hetzelfde dier door meerdere wolven laten kiezen.
+            if (claimedAnimals.Contains(animal))
+                continue;
+
+            // Voorkom dat twee wolven elkaar tegelijkertijd opeten.
+            if (carnivore != null &&
+                carnivore._animal == transform.root.gameObject)
+                continue;
+
+            float distance = GetAnimalDistance(animal);
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestAnimal = animal;
+            }
+        }
+
+        if (closestAnimal != null)
+        {
+            _animal = closestAnimal;
+            claimedAnimals.Add(_animal);
         }
     }
 
+    float GetAnimalDistance(GameObject animal)
+    {
+        if (animal == null)
+            return Mathf.Infinity;
+
+        Collider[] colliders =
+            animal.GetComponentsInChildren<Collider>();
+
+        float closestDistance = Mathf.Infinity;
+
+        foreach (Collider col in colliders)
+        {
+            if (col == null || !col.enabled)
+                continue;
+
+            Vector3 point =
+                col.ClosestPoint(transform.position);
+
+            float distance =
+                Vector3.Distance(transform.position, point);
+
+            if (distance < closestDistance)
+                closestDistance = distance;
+        }
+
+        if (closestDistance == Mathf.Infinity)
+        {
+            closestDistance = Vector3.Distance(
+                transform.position,
+                animal.transform.position
+            );
+        }
+
+        return closestDistance;
+    }
 
     void MoveToAnimal()
     {
-        Vector3 direction = _animal.transform.position - transform.position;
-        direction.y = 0f;
+        if (_animal == null)
+            return;
+
+        Collider[] colliders =
+            _animal.GetComponentsInChildren<Collider>();
+
+        Vector3 targetPosition = _animal.transform.position;
+        float closestDistance = Mathf.Infinity;
+
+        foreach (Collider col in colliders)
+        {
+            if (col == null || !col.enabled)
+                continue;
+
+            Vector3 point =
+                col.ClosestPoint(transform.position);
+
+            float distance =
+                Vector3.Distance(transform.position, point);
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                targetPosition = point;
+            }
+        }
+
+        targetPosition.y = transform.position.y;
+
+        Vector3 direction = targetPosition - transform.position;
 
         if (direction.sqrMagnitude > 0.001f)
         {
-            Quaternion targetRotation = Quaternion.LookRotation(direction);
+            Quaternion targetRotation =
+                Quaternion.LookRotation(direction);
 
             transform.rotation = Quaternion.Slerp(
                 transform.rotation,
@@ -106,9 +200,6 @@ public class CarnivoreTest : MonoBehaviour
                 RotationSpeed * Time.deltaTime
             );
         }
-
-        Vector3 targetPosition = _animal.transform.position;
-        targetPosition.y = transform.position.y;
 
         transform.position = Vector3.MoveTowards(
             transform.position,
@@ -119,36 +210,47 @@ public class CarnivoreTest : MonoBehaviour
 
     IEnumerator EatAnimal(GameObject animal)
     {
+        if (isEating)
+            yield break;
+
         isEating = true;
 
-        float eatingTime = Random.Range(MinEatingTime, MaxEatingTime);
+        float eatingTime = Random.Range(
+            MinEatingTime,
+            MaxEatingTime
+        );
+
         yield return new WaitForSeconds(eatingTime);
 
         if (animal != null)
         {
             Destroy(animal);
-            EatingUp();
+
+            if (_soundManager != null)
+                _soundManager.EatAnimals();
         }
 
-        _animal = null;
+        ReleaseAnimal();
+
         isEating = false;
-
-        if (_patrol != null)
-            _patrol.enabled = true;
+        _searchTimer = 0f;
     }
 
-    private void EatingUp()
+    void ReleaseAnimal()
     {
-        if (_soundManager != null)
-            _soundManager.EatAnimals();
+        if (_animal != null)
+            claimedAnimals.Remove(_animal);
+
+        _animal = null;
     }
 
-    void OnDrawGizmosSelected()
+    void OnDisable()
     {
-        Gizmos.color = Color.red;
+        ReleaseAnimal();
+    }
 
-        Vector3 origin = transform.position + Vector3.up * 0.5f;
-
-        Gizmos.DrawRay(origin, transform.forward * DetectionRange);
+    void OnDestroy()
+    {
+        ReleaseAnimal();
     }
 }

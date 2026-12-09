@@ -15,12 +15,17 @@ public class Patrol : MonoBehaviour
     public float RotationSpeed = 5f;
 
     [Header("Waiting")]
-    public float MinWaitTime = 1f;
-    public float MaxWaitTime = 3f;
+    public float MinWaitTime = 0.5f;
+    public float MaxWaitTime = 2f;
+
+    [Header("New Destination")]
+    public float MinTravelTime = 2f;
+    public float MaxTravelTime = 5f;
 
     private Vector3 targetPosition;
-    private bool isWaiting;
+    private float travelTimer;
     private float waitTimer;
+    private bool isWaiting;
 
     private void OnEnable()
     {
@@ -43,6 +48,8 @@ public class Patrol : MonoBehaviour
             return;
         }
 
+        travelTimer -= Time.deltaTime;
+
         Vector3 direction = targetPosition - transform.position;
         direction.y = 0f;
 
@@ -63,7 +70,8 @@ public class Patrol : MonoBehaviour
             MoveSpeed * Time.deltaTime
         );
 
-        if (Vector3.Distance(transform.position, targetPosition) < 0.1f)
+        if (travelTimer <= 0f ||
+            Vector3.Distance(transform.position, targetPosition) < 0.1f)
         {
             isWaiting = true;
             waitTimer = Random.Range(MinWaitTime, MaxWaitTime);
@@ -77,5 +85,7 @@ public class Patrol : MonoBehaviour
             YTarget,
             Random.Range(ZMin, ZMax)
         );
+
+        travelTimer = Random.Range(MinTravelTime, MaxTravelTime);
     }
 }

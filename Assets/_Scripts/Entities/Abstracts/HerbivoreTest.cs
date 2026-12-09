@@ -10,26 +10,23 @@ public class HerbivoreTest : MonoBehaviour
 
     [Header("Detection")]
     public float DetectionRange = 10f;
-    public float DetectionRadius = 1f;
-    public float EatDistance = 1f;
-    public LayerMask DetectionLayers = ~0;
+    public float EatDistance = 0.5f;
+    public float SearchInterval = 0.5f;
 
     [Header("Eating")]
     public float MinEatingTime = 1f;
     public float MaxEatingTime = 5f;
 
-    private GameObject _plant;
     public bool IsEating;
 
+    private GameObject _plant;
     private SoundManager _soundManager;
-    private Patrol _patrol;
+    private float _searchTimer;
 
     void Start()
     {
         _soundManager = GameObject.FindWithTag("SoundManager")
             ?.GetComponent<SoundManager>();
-
-        _patrol = GetComponent<Patrol>();
     }
 
     void Update()
@@ -39,62 +36,124 @@ public class HerbivoreTest : MonoBehaviour
 
         if (_plant == null)
         {
-            SearchForPlant();
+            _searchTimer -= Time.deltaTime;
+
+            if (_searchTimer <= 0f)
+            {
+                SearchForPlant();
+                _searchTimer = SearchInterval;
+            }
+
             return;
         }
 
-        if (!_plant)
+        if (GetPlantDistance(_plant) <= EatDistance)
         {
-            _plant = null;
+            StartCoroutine(EatPlant(_plant));
             return;
         }
 
         MoveToPlant();
-
-        if (Vector3.Distance(transform.position, _plant.transform.position) <= EatDistance)
-        {
-            StartCoroutine(EatPlant(_plant));
-        }
     }
-
 
     void SearchForPlant()
     {
-        Vector3 origin = transform.position + Vector3.up * 0.5f;
+        GameObject[] plants =
+            GameObject.FindGameObjectsWithTag("Plants");
 
-        if (Physics.SphereCast(
-            origin,
-            DetectionRadius,
-            transform.forward,
-            out RaycastHit hit,
-            DetectionRange,
-            DetectionLayers,
-            QueryTriggerInteraction.Collide))
+        float closestDistance = DetectionRange;
+        GameObject closestPlant = null;
+
+        foreach (GameObject plant in plants)
         {
-            GameObject target = hit.collider.transform.root.gameObject;
+            if (plant == null)
+                continue;
 
-            if (target == gameObject)
-                return;
+            float distance = GetPlantDistance(plant);
 
-            if (!target.CompareTag("Plants"))
-                return;
-
-            _plant = target;
-
-            if (_patrol != null)
-                _patrol.enabled = false;
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestPlant = plant;
+            }
         }
+
+        _plant = closestPlant;
     }
 
+    float GetPlantDistance(GameObject plant)
+    {
+        Collider[] colliders =
+            plant.GetComponentsInChildren<Collider>();
+
+        float closestDistance = Mathf.Infinity;
+
+        foreach (Collider col in colliders)
+        {
+            if (col == null || !col.enabled)
+                continue;
+
+            Vector3 point = col.ClosestPoint(transform.position);
+
+            Vector3 difference = point - transform.position;
+            difference.y = 0f;
+
+            float distance = difference.magnitude;
+
+            if (distance < closestDistance)
+                closestDistance = distance;
+        }
+
+        if (closestDistance == Mathf.Infinity)
+        {
+            Vector3 difference =
+                plant.transform.position - transform.position;
+
+            difference.y = 0f;
+
+            closestDistance = difference.magnitude;
+        }
+
+        return closestDistance;
+    }
 
     void MoveToPlant()
     {
-        Vector3 direction = _plant.transform.position - transform.position;
-        direction.y = 0f;
+        if (_plant == null)
+            return;
+
+        Collider[] colliders =
+            _plant.GetComponentsInChildren<Collider>();
+
+        Vector3 targetPosition = _plant.transform.position;
+
+        float closestDistance = Mathf.Infinity;
+
+        foreach (Collider col in colliders)
+        {
+            if (col == null || !col.enabled)
+                continue;
+
+            Vector3 point = col.ClosestPoint(transform.position);
+
+            Vector3 difference = point - transform.position;
+            difference.y = 0f;
+
+            if (difference.magnitude < closestDistance)
+            {
+                closestDistance = difference.magnitude;
+                targetPosition = point;
+            }
+        }
+
+        targetPosition.y = transform.position.y;
+
+        Vector3 direction = targetPosition - transform.position;
 
         if (direction.sqrMagnitude > 0.001f)
         {
-            Quaternion targetRotation = Quaternion.LookRotation(direction);
+            Quaternion targetRotation =
+                Quaternion.LookRotation(direction);
 
             transform.rotation = Quaternion.Slerp(
                 transform.rotation,
@@ -102,9 +161,6 @@ public class HerbivoreTest : MonoBehaviour
                 RotationSpeed * Time.deltaTime
             );
         }
-
-        Vector3 targetPosition = _plant.transform.position;
-        targetPosition.y = transform.position.y;
 
         transform.position = Vector3.MoveTowards(
             transform.position,
@@ -117,47 +173,39 @@ public class HerbivoreTest : MonoBehaviour
     {
         IsEating = true;
 
-        float eatingTime = Random.Range(MinEatingTime, MaxEatingTime);
+        float eatingTime = Random.Range(
+            MinEatingTime,
+            MaxEatingTime
+        );
+
         yield return new WaitForSeconds(eatingTime);
 
         if (plant != null)
         {
-            PaprikaGrowing paprika = plant.GetComponent<PaprikaGrowing>();
+            PaprikaGrowing paprika =
+                plant.GetComponent<PaprikaGrowing>();
 
-            if (paprika != null)
+            if (paprika == null)
             {
-                if (paprika.GrowthStage > 0)
-                    paprika.GrowthStage--;
-                else
-                    Destroy(plant);
+                paprika =
+                    plant.GetComponentInChildren<PaprikaGrowing>();
+            }
+
+            if (paprika != null && paprika.GrowthStage > 0)
+            {
+                paprika.GrowthStage--;
             }
             else
             {
                 Destroy(plant);
             }
 
-            EatingUp();
+            if (_soundManager != null)
+                _soundManager.EatAnimals();
         }
 
         _plant = null;
         IsEating = false;
-
-        if (_patrol != null)
-            _patrol.enabled = true;
-    }
-
-    private void EatingUp()
-    {
-        if (_soundManager != null)
-            _soundManager.EatAnimals();
-    }
-
-    void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.green;
-
-        Vector3 origin = transform.position + Vector3.up * 0.5f;
-
-        Gizmos.DrawRay(origin, transform.forward * DetectionRange);
+        _searchTimer = 0f;
     }
 }

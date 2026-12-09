@@ -131,9 +131,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: df931ad06463d8e4f80a287b844538a3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7982687656820322597}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: df931ad06463d8e4f80a287b844538a3, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5489034599850833533}
   m_SourcePrefab: {fileID: 100100000, guid: df931ad06463d8e4f80a287b844538a3, type: 3}
 --- !u!4 &4857927256882232862 stripped
 Transform:
@@ -159,6 +156,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HerbivoreTest
   MoveSpeed: 3
   RotationSpeed: 5
+  DetectionRange: 10
+  EatDistance: 1
   MinEatingTime: 1
   MaxEatingTime: 5
   IsEating: 0
@@ -210,20 +209,3 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.7683406, y: 4.8029227, z: 2.0906963}
   m_Center: {x: -0.05361296, y: -1.0039321, z: -0.00034427643}
---- !u!114 &5489034599850833533
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5197439527623812260}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b6f64954c947e4846bbb4ef0f6217677, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Patrol
-  XMin: -29.511
-  ZMin: -14.41
-  XMax: 28.25
-  ZMax: 13.14
-  YTarget: 22.6
