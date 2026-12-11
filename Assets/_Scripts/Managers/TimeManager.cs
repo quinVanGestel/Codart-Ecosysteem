@@ -7,10 +7,8 @@ public class TimeManager : MonoBehaviour
     //backing field
     private static TimeManager _instance;
     public float TimeScale { get; }                                                                                                 
-    public float GoFaster;
-    public float amount = 3f;
-
     public static TimeManager Instance
+	public float TimePassedSeconds;
     {
         
         //when you try fetching the data in prop then return the backing field
