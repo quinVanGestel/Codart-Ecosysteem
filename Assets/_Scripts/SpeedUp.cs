@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class SpeedUp : MonoBehaviour
 {
+    public TimeManager TimeManager;
+    public float boostedSpeed = 5f;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
