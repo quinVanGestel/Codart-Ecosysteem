@@ -18,14 +18,7 @@ public class ResearchChoice : MonoBehaviour
 
     [Header("Goal")]
     public int SelectedGoal = 0;
-    public List<string> Goals = new List<string>
-    {
-        "",
-        "Wat eten Wolven allemaal?",
-        "Herbivoren",
-        "Planten"
-    };
-
+    public List<string> Goals = new List<string> { };
     private void Awake()
     {
         GameButtons.SetActive(false);
