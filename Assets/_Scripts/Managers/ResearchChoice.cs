@@ -82,7 +82,7 @@ public class ResearchChoice : MonoBehaviour
     void OnGUI()
     {
         GUI.Label(
-            new Rect(10, 110, 300, 30),
+            new Rect(10, 70, 300, 30),
             "Research Goal: " + SelectedGoal
         );
     }
