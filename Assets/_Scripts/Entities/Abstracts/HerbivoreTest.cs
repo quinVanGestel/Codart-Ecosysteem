@@ -58,33 +58,41 @@ public class HerbivoreTest : MonoBehaviour
 
     void SearchForPlant()
     {
-        GameObject[] plants =
-            GameObject.FindGameObjectsWithTag("Plants");
+        GameObject[] plants = GameObject.FindGameObjectsWithTag("Plants");
+        GameObject[] paprika = GameObject.FindGameObjectsWithTag("paprika");
 
         float closestDistance = DetectionRange;
         GameObject closestPlant = null;
 
-        foreach (GameObject plant in plants)
-        {
-            if (plant == null)
-                continue;
-
-            float distance = GetPlantDistance(plant);
-
-            if (distance < closestDistance)
-            {
-                closestDistance = distance;
-                closestPlant = plant;
-            }
-        }
+        SearchObjects(plants, ref closestDistance, ref closestPlant);
+        SearchObjects(paprika, ref closestDistance, ref closestPlant);
 
         _plant = closestPlant;
     }
 
+    void SearchObjects(
+        GameObject[] objects,
+        ref float closestDistance,
+        ref GameObject closestPlant)
+    {
+        foreach (GameObject obj in objects)
+        {
+            if (obj == null)
+                continue;
+
+            float distance = GetPlantDistance(obj);
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestPlant = obj;
+            }
+        }
+    }
+
     float GetPlantDistance(GameObject plant)
     {
-        Collider[] colliders =
-            plant.GetComponentsInChildren<Collider>();
+        Collider[] colliders = plant.GetComponentsInChildren<Collider>();
 
         float closestDistance = Mathf.Infinity;
 
@@ -106,9 +114,7 @@ public class HerbivoreTest : MonoBehaviour
 
         if (closestDistance == Mathf.Infinity)
         {
-            Vector3 difference =
-                plant.transform.position - transform.position;
-
+            Vector3 difference = plant.transform.position - transform.position;
             difference.y = 0f;
 
             closestDistance = difference.magnitude;
@@ -122,11 +128,9 @@ public class HerbivoreTest : MonoBehaviour
         if (_plant == null)
             return;
 
-        Collider[] colliders =
-            _plant.GetComponentsInChildren<Collider>();
+        Collider[] colliders = _plant.GetComponentsInChildren<Collider>();
 
         Vector3 targetPosition = _plant.transform.position;
-
         float closestDistance = Mathf.Infinity;
 
         foreach (Collider col in colliders)
@@ -152,8 +156,7 @@ public class HerbivoreTest : MonoBehaviour
 
         if (direction.sqrMagnitude > 0.001f)
         {
-            Quaternion targetRotation =
-                Quaternion.LookRotation(direction);
+            Quaternion targetRotation = Quaternion.LookRotation(direction);
 
             transform.rotation = Quaternion.Slerp(
                 transform.rotation,
@@ -182,18 +185,21 @@ public class HerbivoreTest : MonoBehaviour
 
         if (plant != null)
         {
-            PaprikaGrowing paprika =
-                plant.GetComponent<PaprikaGrowing>();
+            PaprikaGrowing paprika = plant.GetComponent<PaprikaGrowing>();
 
             if (paprika == null)
-            {
-                paprika =
-                    plant.GetComponentInChildren<PaprikaGrowing>();
-            }
+                paprika = plant.GetComponentInChildren<PaprikaGrowing>();
 
-            if (paprika != null && paprika.GrowthStage > 0)
+            if (paprika != null)
             {
-                paprika.GrowthStage--;
+                if (paprika.GrowthStage > 0)
+                {
+                    paprika.GrowthStage--;
+                }
+                else
+                {
+                    Destroy(plant);
+                }
             }
             else
             {
