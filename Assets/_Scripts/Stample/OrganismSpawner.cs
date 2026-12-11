@@ -8,9 +8,13 @@ public class OrganismSpawner : MonoBehaviour
     [SerializeField] private PlacementChecker _placementChecker;
     [SerializeField] private SoundManager _soundManager;
 
-    [Header("Organisms")]
-    public List<GameObject> OrganismList = new List<GameObject>();
-    private int selectedObjectIndex = 0;
+    [Header("Organism Lists")]
+    public List<GameObject> Plants = new List<GameObject>();
+    public List<GameObject> MeatEaters = new List<GameObject>();
+    public List<GameObject> PlantEaters = new List<GameObject>();
+
+    private GameObject selectedPrefab;
+    private int selectedObjectIndex = -1;
 
     [Header("Spawning")]
     public float SpawnHeight = 24f;
@@ -23,73 +27,78 @@ public class OrganismSpawner : MonoBehaviour
 
     private List<GameObject> _inEcosystem = new List<GameObject>();
 
-    public void SelectSpawnableObject(int index)
+    public void SelectSpawnableObject(int index, string type)
     {
-        if (index < 0 || index >= OrganismList.Count)
+        List<GameObject> list = null;
+
+        switch (type)
+        {
+            case "Plants":
+                list = Plants;
+                break;
+
+            case "MeatEaters":
+                list = MeatEaters;
+                break;
+
+            case "PlantEaters":
+                list = PlantEaters;
+                break;
+
+            default:
+                Debug.LogWarning("Invalid organism type: " + type);
+                return;
+        }
+
+        if (index < 0 || index >= list.Count || list[index] == null)
         {
             Debug.LogWarning("Invalid spawn object index!");
             return;
         }
 
-        if (OrganismList[index] == null)
-        {
-            Debug.LogWarning("Selected organism is null!");
-            return;
-        }
-
+        selectedPrefab = list[index];
         selectedObjectIndex = index;
 
-        Debug.Log("Selected: " + OrganismList[index].name);
+        Debug.Log("Selected: " + selectedPrefab.name);
     }
 
     public void SpawnAt(Vector2 screenPosition)
     {
         _inEcosystem.RemoveAll(obj => obj == null);
 
-        if (OrganismList.Count == 0)
-            return;
-
-        if (selectedObjectIndex >= OrganismList.Count ||
-            OrganismList[selectedObjectIndex] == null)
+        if (selectedPrefab == null)
             return;
 
         if (_inEcosystem.Count >= EcoSystemCap)
             return;
 
         if (_placementChecker == null)
+        {
+            Debug.LogWarning("PlacementChecker missing!");
             return;
+        }
 
         if (!_placementChecker.TryGetPlacement(
             screenPosition,
             _inEcosystem,
             out Vector3 spawnPosition))
-        {
             return;
-        }
 
         spawnPosition.y = transform.position.y + SpawnHeight;
 
-        Vector3 rotation =
-            OrganismList[selectedObjectIndex].transform.eulerAngles;
-
+        Vector3 rotation = selectedPrefab.transform.eulerAngles;
         rotation.y += Random.Range(0f, RandomRotation);
 
         GameObject newObject = Instantiate(
-            OrganismList[selectedObjectIndex],
+            selectedPrefab,
             spawnPosition,
             Quaternion.Euler(rotation)
         );
 
         _inEcosystem.Add(newObject);
 
-        CarnivoreTest[] carnivores = FindObjectsOfType<CarnivoreTest>();
-
-        foreach (CarnivoreTest carnivore in carnivores)
-        {
-            carnivore.GetAnimalWithTag();
-        }
-
-        _soundManager?.Placesfx(selectedObjectIndex);
+        if (_soundManager != null)
+            _soundManager.Placesfx(selectedObjectIndex);
     }
 
     public int GetOrganismCount()
@@ -105,12 +114,11 @@ public class OrganismSpawner : MonoBehaviour
             "Organisms: " + GetOrganismCount() + " / " + EcoSystemCap
         );
 
-        if (OrganismList.Count > 0 &&
-            selectedObjectIndex < OrganismList.Count)
+        if (selectedPrefab != null)
         {
             GUI.Label(
-                new Rect(10, 70, 300, 30),
-                "Selected: " + OrganismList[selectedObjectIndex].name
+                new Rect(10, 100, 300, 30),
+                "Selected: " + selectedPrefab.name
             );
         }
     }

@@ -9,6 +9,7 @@ TagManager:
   - TouchTable
   - Plants
   - Animals
+  - paprika
   layers:
   - Default
   - TransparentFX
