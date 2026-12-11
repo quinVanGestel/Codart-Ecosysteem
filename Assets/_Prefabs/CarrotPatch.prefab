@@ -188,5 +188,55 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 7869873546869171050, guid: b748b96769b151243a063e1aab9f0a0e, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b748b96769b151243a063e1aab9f0a0e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8584497087636825006}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b748b96769b151243a063e1aab9f0a0e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -72306442192578232}
   m_SourcePrefab: {fileID: 100100000, guid: b748b96769b151243a063e1aab9f0a0e, type: 3}
+--- !u!1 &6585047687376030915 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b748b96769b151243a063e1aab9f0a0e, type: 3}
+  m_PrefabInstance: {fileID: 6315067206615134610}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &8584497087636825006
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6585047687376030915}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &-72306442192578232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6585047687376030915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4af62a647d2f2cd459f1ffb1f21c72b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Carrot
+  _efficiency: 1
+  _minimumEnergyForReproduction: 150
+  _amountOfEnergyGiveToChild: 100
+  _reproductionRadius: 2
+  _maxAgeSeconds: 20
+  _fertileAgeSeconds: 5

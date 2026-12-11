@@ -1,3 +1,4 @@
+using System.Collections;
 using EntityInterfaces;
 using UnityEngine;
 
@@ -26,13 +27,61 @@ public abstract class Entity : MonoBehaviour
         _fertileAgeSeconds = fertileAgeSeconds;
         _maxAgeSeconds = maxAgeSeconds;
         _ageSeconds = 0f;
+        Debug.Log(gameObject.name + " has just been born at " + transform.position.ToString());
     }
 
 
     private void Update()
     {
-        _ageSeconds += Time.deltaTime * TimeManager.Instance.TimeSpeed;
+        _ageSeconds += Time.deltaTime;
         ReproductionEntryPoint();
+        AgingEntryPoint();
+    }
+
+    #region status update (vibecoded :3)
+    private Coroutine statusRoutine;
+
+    private void OnEnable()
+    {
+        statusRoutine = StartCoroutine(LogStatusPeriodically());
+    }
+
+    private void OnDisable()
+    {
+        if (statusRoutine != null)
+        {
+            StopCoroutine(statusRoutine);
+            statusRoutine = null;
+        }
+    }
+
+    private IEnumerator LogStatusPeriodically()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(5f);
+            Debug.Log(
+                "age: " + _ageSeconds +"\n"+
+                "energy: " + _energy
+                , this);
+        }
+    }
+    #endregion
+
+
+
+    private void AgingEntryPoint()
+    {
+        _ageSeconds += Time.deltaTime;
+        if (_ageSeconds > _maxAgeSeconds)
+        {
+            Die();
+        }
+    }
+
+    private void Die()
+    {
+        Destroy(gameObject);
     }
 
     private void ReproductionEntryPoint()
@@ -52,13 +101,18 @@ public abstract class Entity : MonoBehaviour
             energyForOffspring = _energy;
         }
 
+        if (energyForOffspring == 0)
+        {
+            return;
+        }
+
         Reproduce(energyForOffspring);
 
     }
 
     private Entity Reproduce(float energyDedicatedToChild)
     {
-
+        Debug.Log(gameObject.name + ", located at " + transform.position.ToString() + ", is about to give birth");
         Entity offspring = Instantiate(this, findSpawnPosition(transform.position, _reproductionRadius), Quaternion.identity);
         offspring.Initialise(_efficiency, _minimumEnergyForReproduction, _amountOfEnergyGiveToChild, _reproductionRadius, _fertileAgeSeconds, _maxAgeSeconds);
         GiveEnergyTo(offspring, energyDedicatedToChild);
@@ -77,10 +131,10 @@ public abstract class Entity : MonoBehaviour
         Vector3 spawnPosition = Random.insideUnitSphere * radius;
         float fixedYPosition = transform.position.y;
         Vector3 spawnPositionFixedY = new(spawnPosition.x, fixedYPosition, spawnPosition.y);
-float personalSpace;
-// Physics.CheckSphere(spawnPositionFixedY,personalSpace,;
+        // float personalSpace;
+        // Physics.CheckSphere(spawnPositionFixedY,personalSpace,;
 
-        return new(startingPoint.x + radius, startingPoint.y + radius, startingPoint.z + radius);
+        return spawnPositionFixedY;
     }
 
     protected void ReceiveEnergy(float energy)
