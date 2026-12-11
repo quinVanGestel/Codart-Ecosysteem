@@ -117,7 +117,7 @@ public class OrganismSpawner : MonoBehaviour
         if (selectedPrefab != null)
         {
             GUI.Label(
-                new Rect(10, 70, 300, 30),
+                new Rect(10, 100, 300, 30),
                 "Selected: " + selectedPrefab.name
             );
         }
