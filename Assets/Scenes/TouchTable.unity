@@ -707,7 +707,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Option A
+  m_text: Wat eten Wolven allemaal?
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2382,7 +2382,12 @@ MonoBehaviour:
   QuestionText: {fileID: 316353651}
   OrganismDropdown: {fileID: 2059297844}
   GameButtons: {fileID: 284928629}
-  SelectedGoal: 
+  SelectedGoal: 0
+  Goals:
+  - 
+  - Carnivoren
+  - Herbivoren
+  - Planten
 --- !u!1 &1208958387
 GameObject:
   m_ObjectHideFlags: 0
@@ -3571,7 +3576,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 110, y: -50}
+  m_AnchoredPosition: {x: 168, y: -50}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1655830143
@@ -3938,7 +3943,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3170711754402647736, guid: 5e51278ff52e5c447a0a2ed3495bc3c8, type: 3}
+  m_Sprite: {fileID: 3307071744728069770, guid: 6b1cd72edca801e43b1da2d64e638767, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4029,8 +4034,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -61, y: -51}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchoredPosition: {x: -91, y: -51}
+  m_SizeDelta: {x: 300, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2059297846
 MonoBehaviour:
@@ -4083,19 +4088,19 @@ MonoBehaviour:
   m_MultiSelect: 0
   m_Options:
     m_Options:
-    - m_Text: Option A
-      m_Image: {fileID: 0}
+    - m_Text: Wat eten Wolven allemaal?
+      m_Image: {fileID: 3307071744728069770, guid: 6b1cd72edca801e43b1da2d64e638767, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: Option B
-      m_Image: {fileID: 0}
+      m_Image: {fileID: -3081510232370302416, guid: 2d3bcf36ad631e64db0dd84cfb88f47e, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: Option C
-      m_Image: {fileID: 0}
+      m_Image: {fileID: -4869258813142698321, guid: 81d3165238093944ea106c3e4f23ec14, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_AlphaFadeSpeed: 0.15
+  m_AlphaFadeSpeed: 0.3
 --- !u!114 &2059297847
 MonoBehaviour:
   m_ObjectHideFlags: 0
