@@ -18,6 +18,7 @@ public class HerbivoreTest : MonoBehaviour
     public float MaxEatingTime = 5f;
 
     public bool IsEating;
+    private Starving _starving;
 
     private GameObject _plant;
     private SoundManager _soundManager;
@@ -25,8 +26,8 @@ public class HerbivoreTest : MonoBehaviour
 
     void Start()
     {
-        _soundManager = GameObject.FindWithTag("SoundManager")
-            ?.GetComponent<SoundManager>();
+        _soundManager = GameObject.FindWithTag("SoundManager")?.GetComponent<SoundManager>();
+        _starving = GetComponent<Starving>();
     }
 
     void Update()
@@ -209,6 +210,7 @@ public class HerbivoreTest : MonoBehaviour
             if (_soundManager != null)
                 _soundManager.EatAnimals();
         }
+        _starving.IncreaseHunger(10f); 
 
         _plant = null;
         IsEating = false;

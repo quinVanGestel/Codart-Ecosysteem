@@ -20,6 +20,7 @@ public class CarnivoreTest : MonoBehaviour
 
     private GameObject _animal;
     private bool isEating;
+    private Starving _starving;
 
     private SoundManager _soundManager;
     private float _searchTimer;
@@ -29,8 +30,8 @@ public class CarnivoreTest : MonoBehaviour
 
     void Start()
     {
-        _soundManager = GameObject.FindWithTag("SoundManager")
-            ?.GetComponent<SoundManager>();
+        _soundManager = GameObject.FindWithTag("SoundManager")?.GetComponent<SoundManager>();
+        _starving = GetComponent<Starving>();
     }
 
     void Update()
@@ -232,6 +233,7 @@ public class CarnivoreTest : MonoBehaviour
 
         ReleaseAnimal();
 
+        _starving.IncreaseHunger(10f);
         isEating = false;
         _searchTimer = 0f;
     }
