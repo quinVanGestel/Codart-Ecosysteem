@@ -10,6 +10,7 @@ TagManager:
   - Plants
   - Animals
   - paprika
+  - Light
   layers:
   - Default
   - TransparentFX
