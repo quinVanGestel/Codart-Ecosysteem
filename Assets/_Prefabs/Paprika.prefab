@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6090498677451914903}
   - component: {fileID: 7145549951509918002}
   - component: {fileID: 4958147198565877240}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Paprika
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2534447967018781418}
   - component: {fileID: 5777826030047981343}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Mouth
   m_TagString: Animals
   m_Icon: {fileID: 0}
@@ -126,6 +126,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2594d4bc23b5cea4d81011e81b55383b, type: 3}
       propertyPath: m_Name
       value: Wolf
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2594d4bc23b5cea4d81011e81b55383b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2594d4bc23b5cea4d81011e81b55383b, type: 3}
       propertyPath: m_TagString
