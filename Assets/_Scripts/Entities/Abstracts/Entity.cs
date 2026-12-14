@@ -2,6 +2,8 @@ using System.Collections;
 using EntityInterfaces;
 using UnityEngine;
 
+
+[RequireComponent(typeof(Starving))]
 public abstract class Entity : MonoBehaviour
 {
 
