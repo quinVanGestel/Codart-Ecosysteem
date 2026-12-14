@@ -8,7 +8,7 @@ public abstract class Entity : MonoBehaviour
 
     [RangeAttribute(0, 1)]
     [SerializeField] private float _efficiency;
-    private float _energy;
+    [SerializeField] private float _energy;
     [SerializeField] private float _minimumEnergyForReproduction;
     [SerializeField] private float _amountOfEnergyGiveToChild;
     [SerializeField] private float _reproductionRadius;
@@ -61,7 +61,7 @@ public abstract class Entity : MonoBehaviour
         {
             yield return new WaitForSeconds(5f);
             Debug.Log(
-                "age: " + _ageSeconds +"\n"+
+                "age: " + _ageSeconds + "\n" +
                 "energy: " + _energy
                 , this);
         }

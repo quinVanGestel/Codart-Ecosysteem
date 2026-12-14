@@ -169,11 +169,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6472907259004669650, guid: 04ab8913c88d4284b9a5108a2054e5ef, type: 3}
       propertyPath: _maxDistance
-      value: 100
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 6472907259004669650, guid: 04ab8913c88d4284b9a5108a2054e5ef, type: 3}
-      propertyPath: _raysPerSecond
-      value: 1000
+      propertyPath: _layerMask.m_Bits
+      value: 36
       objectReference: {fileID: 0}
     - target: {fileID: 7100583886209365470, guid: 04ab8913c88d4284b9a5108a2054e5ef, type: 3}
       propertyPath: _topRightAnchor
@@ -183,18 +183,6 @@ PrefabInstance:
       propertyPath: _bottomLeftAnchor
       value: 
       objectReference: {fileID: 4185741574307707548}
-    - target: {fileID: 7939613062810491058, guid: 04ab8913c88d4284b9a5108a2054e5ef, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 7939613062810491058, guid: 04ab8913c88d4284b9a5108a2054e5ef, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 7939613062810491058, guid: 04ab8913c88d4284b9a5108a2054e5ef, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 10
-      objectReference: {fileID: 0}
     - target: {fileID: 7939613062810491058, guid: 04ab8913c88d4284b9a5108a2054e5ef, type: 3}
       propertyPath: m_LocalPosition.x
       value: -30
@@ -3158,7 +3146,7 @@ GameObject:
   - component: {fileID: 1540309210}
   - component: {fileID: 1540309212}
   - component: {fileID: 1540309211}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: TouchPlace (Touch Area)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

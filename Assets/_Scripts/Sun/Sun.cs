@@ -13,13 +13,14 @@ public class Sun : MonoBehaviour
         {
             if (_raysPerSecond == 0)
             {
-                return 0f;
+                return _energyPerSecond;
             }
 
             return _energyPerSecond / _raysPerSecond;
         }
     }
 
+    [SerializeField] private LayerMask _layerMask;
     private float _timeSinceLastRay;
 
     [SerializeField] private float _maxDistance;
@@ -33,6 +34,8 @@ public class Sun : MonoBehaviour
             return _sunRayCalculations;
         }
     }
+
+    public bool DebugMode;
 
     private void Update()
     {
@@ -64,11 +67,8 @@ public class Sun : MonoBehaviour
 
     private void SendRay()
     {
-        Vector3 direction = SunRayCalculations.getNormalisedDirection();
-        Vector3 origin = SunRayCalculations._origin;
-        Ray ray = new(origin, direction);
-        Debug.DrawRay(origin, direction);
-        Physics.Raycast(ray, out RaycastHit hitInfo, _maxDistance);
+        Ray ray = SunRayCalculations.GetRay(DebugMode);
+        Physics.Raycast(ray, out RaycastHit hitInfo, _maxDistance, _layerMask, QueryTriggerInteraction.Ignore);
 
         ProcessRaycastHit(hitInfo);
 
@@ -78,24 +78,29 @@ public class Sun : MonoBehaviour
 
     private void ProcessRaycastHit(RaycastHit hitInfo)
     {
+        Debug.Log("Sun has hit something");
         Collider hitCollider = hitInfo.collider;
         if (hitCollider == null)
         {
+            Debug.Log("It does not have a collider. Ignoring.");
             return;
         }
 
         GameObject hitGameObject = hitCollider.gameObject;
         if (hitGameObject == null)
         {
+            Debug.Log("It does not have a gameObject. Ignoring.");
             return;
         }
 
         Interfaces.ISunRayable sunRayableObject = hitGameObject.GetComponent<Interfaces.ISunRayable>();
         if (sunRayableObject == null)
         {
+            Debug.Log("It does not have a sunRayableObject. Ignoring.");
             return;
         }
 
+        Debug.Log("Giving " + gameObject.name + _energyPerRay.ToString() + " energy.");
         sunRayableObject.ReceiveSunRay(_energyPerRay);
     }
 
