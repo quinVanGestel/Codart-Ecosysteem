@@ -7,6 +7,9 @@ TagManager:
   - SoundManager
   - UnPlaceable
   - TouchTable
+  - Plants
+  - Animals
+  - paprika
   layers:
   - Default
   - TransparentFX

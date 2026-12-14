@@ -1,3 +1,4 @@
+using System;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
@@ -5,9 +6,9 @@ public class TimeManager : MonoBehaviour
 {
     //backing field
     private static TimeManager _instance;
-    public float TimeSpeed { get; }
-
+    public float TimeScale { get; }                                                                                                 
     public static TimeManager Instance
+	public float TimePassedSeconds;
     {
         
         //when you try fetching the data in prop then return the backing field
@@ -28,8 +29,17 @@ public class TimeManager : MonoBehaviour
     {
         Instance = this; 
     }
-    
-    
-    
-    
+
+    private void Start()
+    {
+        
+    }
+
+    public void Fasterplsss()
+    {
+       // if ()
+       // {
+            GoFaster = TimeScale * amount;
+      //  }
+    }
 }
