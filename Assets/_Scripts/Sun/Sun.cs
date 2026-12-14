@@ -68,9 +68,13 @@ public class Sun : MonoBehaviour
     private void SendRay()
     {
         Ray ray = SunRayCalculations.GetRay(DebugMode);
-        Physics.Raycast(ray, out RaycastHit hitInfo, _maxDistance, _layerMask, QueryTriggerInteraction.Ignore);
-
-        ProcessRaycastHit(hitInfo);
+        QueryTriggerInteraction queryTriggerInteraction = QueryTriggerInteraction.Ignore;
+        RaycastHit hitInfo;
+        bool raycastSuccess = Physics.Raycast(ray, out hitInfo, _maxDistance, _layerMask, queryTriggerInteraction);
+        if (raycastSuccess)
+        {
+            ProcessRaycastHit(hitInfo);
+        }
 
         // Debug.Log("Ray sent");
         // Debug.Log("Ray has been sent from " + origin + " to direction " + direction);
@@ -78,29 +82,29 @@ public class Sun : MonoBehaviour
 
     private void ProcessRaycastHit(RaycastHit hitInfo)
     {
-        Debug.Log("Sun has hit something");
+        // Debug.Log("Sun has hit something");
         Collider hitCollider = hitInfo.collider;
         if (hitCollider == null)
         {
-            Debug.Log("It does not have a collider. Ignoring.");
+            // Debug.Log("It does not have a collider. Ignoring.");
             return;
         }
 
         GameObject hitGameObject = hitCollider.gameObject;
         if (hitGameObject == null)
         {
-            Debug.Log("It does not have a gameObject. Ignoring.");
+            // Debug.Log("It does not have a gameObject. Ignoring.");
             return;
         }
 
         Interfaces.ISunRayable sunRayableObject = hitGameObject.GetComponent<Interfaces.ISunRayable>();
         if (sunRayableObject == null)
         {
-            Debug.Log("It does not have a sunRayableObject. Ignoring.");
+            // Debug.Log("It does not have a sunRayableObject. Ignoring.");
             return;
         }
 
-        Debug.Log("Giving " + gameObject.name + _energyPerRay.ToString() + " energy.");
+        // Debug.Log("Giving " + hitGameObject.name + _energyPerRay.ToString() + " energy.");
         sunRayableObject.ReceiveSunRay(_energyPerRay);
     }
 
