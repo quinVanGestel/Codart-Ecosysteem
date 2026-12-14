@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,6 +12,7 @@ public class TimeManager : MonoBehaviour
     [SerializeField] private Sprite nightImage;
 
     [Header("Time Settings")]
+    [SerializeField] private float _maxTime = 120f;
     [SerializeField] private float _amount = 2f;
 
     private float timeSpeed = 1f;
@@ -53,7 +53,6 @@ public class TimeManager : MonoBehaviour
     {
         timeSpeed /= _amount;
     }
-
     public void ResetSpeed()
     {
         timeSpeed = 1f;
@@ -66,7 +65,7 @@ public class TimeManager : MonoBehaviour
 
         // Cyclus van 120 seconden
         // 60 seconden dag, 60 seconden nacht
-        float timecycle = (currentTimer % 120f) / 120f;
+        float timecycle = (currentTimer % _maxTime) / _maxTime;
 
         // Slider updaten
         _timeSlider.value = timecycle;
@@ -76,22 +75,26 @@ public class TimeManager : MonoBehaviour
             // DAG: wit naar zwart
             float t = timecycle * 2f;
 
-            _directionalLight.color =
-                Color.Lerp(Color.white, Color.black, t);
+            _directionalLight.color = Color.Lerp(Color.white, Color.black, t);
 
             if (handleImage != null)
+            {
                 handleImage.sprite = dayImage;
-        }
-        else
-        {
-            // NACHT: zwart naar wit
-            float t = (timecycle - 0.5f) * 2f;
+                //sun Enable//
+            }
+            else
+            {
+                // NACHT: zwart naar wit
+                t = (timecycle - 0.5f) * 2f;
 
-            _directionalLight.color =
-                Color.Lerp(Color.black, Color.white, t);
+                _directionalLight.color = Color.Lerp(Color.black, Color.white, t);
 
-            if (handleImage != null)
-                handleImage.sprite = nightImage;
+                if (handleImage != null)
+                {
+                    handleImage.sprite = nightImage;
+                    //sun Disable//
+                }
+            }
         }
     }
-}
+}  
