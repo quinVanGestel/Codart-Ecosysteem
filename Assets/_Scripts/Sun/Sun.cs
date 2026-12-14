@@ -78,7 +78,19 @@ public class Sun : MonoBehaviour
 
     private void ProcessRaycastHit(RaycastHit hitInfo)
     {
-        Interfaces.ISunRayable sunRayableObject = hitInfo.collider.gameObject.GetComponent<Interfaces.ISunRayable>();
+        Collider hitCollider = hitInfo.collider;
+        if (hitCollider == null)
+        {
+            return;
+        }
+
+        GameObject hitGameObject = hitCollider.gameObject;
+        if (hitGameObject == null)
+        {
+            return;
+        }
+
+        Interfaces.ISunRayable sunRayableObject = hitGameObject.GetComponent<Interfaces.ISunRayable>();
         if (sunRayableObject == null)
         {
             return;
