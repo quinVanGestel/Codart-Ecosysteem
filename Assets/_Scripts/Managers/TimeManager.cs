@@ -6,7 +6,7 @@ public class TimeManager : MonoBehaviour
     public float currentTimer = 0f;
     public Light _directionalLight;
     public Slider _timeSlider;
-    private ResearchChoice _researchChoice;
+    public ResearchChoice _researchChoice;
 
     [Header("Day/Night Images")]
     [SerializeField] private Sprite dayImage;
@@ -43,8 +43,6 @@ public class TimeManager : MonoBehaviour
         {
             handleImage = _timeSlider.handleRect.GetComponent<Image>();
         }
-
-        _researchChoice = GetComponent<ResearchChoice>();
     }
 
     public void Fasterplsss()
