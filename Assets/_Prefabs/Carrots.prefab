@@ -268,4 +268,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4af62a647d2f2cd459f1ffb1f21c72b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Carrot
-  _efficiency: 0
+  _efficiency: 1
+  _minimumEnergyForReproduction: 150
+  _amountOfEnergyGiveToChild: 100
+  _reproductionRadius: 10
+  _maxAgeSeconds: 50
+  _fertileAgeSeconds: 10

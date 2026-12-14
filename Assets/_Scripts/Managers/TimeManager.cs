@@ -4,10 +4,10 @@ using UnityEngine;
 
 public class TimeManager : MonoBehaviour
 {
-	public float TimePassedSeconds;
-    public float TimeScale { get; }                                                                                                 
     //backing field
     private static TimeManager _instance;
+    public float TimeScale { get; }                                                                                                 
+	public float TimePassedSeconds;
     public static TimeManager Instance
     {
         
@@ -39,7 +39,7 @@ public class TimeManager : MonoBehaviour
     {
        // if ()
        // {
-           // GoFaster = TimeScale * amount;
+            // GoFaster = TimeScale * amount;
       //  }
     }
 }
