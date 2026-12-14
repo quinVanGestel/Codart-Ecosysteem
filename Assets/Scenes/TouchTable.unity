@@ -172,8 +172,16 @@ PrefabInstance:
       value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 6472907259004669650, guid: 04ab8913c88d4284b9a5108a2054e5ef, type: 3}
+      propertyPath: _raysPerSecond
+      value: 2000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6472907259004669650, guid: 04ab8913c88d4284b9a5108a2054e5ef, type: 3}
+      propertyPath: _energyPerSecond
+      value: 100000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6472907259004669650, guid: 04ab8913c88d4284b9a5108a2054e5ef, type: 3}
       propertyPath: _layerMask.m_Bits
-      value: 36
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7100583886209365470, guid: 04ab8913c88d4284b9a5108a2054e5ef, type: 3}
       propertyPath: _topRightAnchor
@@ -1995,7 +2003,7 @@ GameObject:
   - component: {fileID: 1057354732}
   - component: {fileID: 1057354731}
   - component: {fileID: 1057354730}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: TouchTable (Physical)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3146,7 +3154,7 @@ GameObject:
   - component: {fileID: 1540309210}
   - component: {fileID: 1540309212}
   - component: {fileID: 1540309211}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: TouchPlace (Touch Area)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
