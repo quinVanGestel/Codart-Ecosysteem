@@ -272,5 +272,5 @@ MonoBehaviour:
   _minimumEnergyForReproduction: 150
   _amountOfEnergyGiveToChild: 100
   _reproductionRadius: 10
-  _maxAgeSeconds: 50
+  _maxAgeSeconds: 100
   _fertileAgeSeconds: 10
