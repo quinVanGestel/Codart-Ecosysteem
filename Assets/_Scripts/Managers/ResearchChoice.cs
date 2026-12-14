@@ -11,10 +11,9 @@ public class ResearchChoice : MonoBehaviour
     public TMP_Dropdown GoalDropdown;
     public bool Confirmed = false;
 
-    public GameObject ConfirmButton;
-    public GameObject QuestionText;
-    public GameObject OrganismDropdown;
     public GameObject GameButtons;
+    public GameObject ResearchQuestion;
+    public GameObject ResearchUI;
 
     [Header("Goal")]
     public int SelectedGoal = 0;
@@ -22,9 +21,8 @@ public class ResearchChoice : MonoBehaviour
     private void Awake()
     {
         GameButtons.SetActive(false);
-        QuestionText.SetActive(true);
-        OrganismDropdown.SetActive(true);
-        ConfirmButton.SetActive(true);
+        ResearchQuestion.SetActive(false);
+        ResearchUI.SetActive(true);
     }
     private void Start()
     {
@@ -40,9 +38,7 @@ public class ResearchChoice : MonoBehaviour
     {
         if (SelectedGoal != 0)
         {
-            OrganismDropdown.SetActive(false);
-            ConfirmButton.SetActive(false);
-            QuestionText.SetActive(false);
+            ResearchUI.SetActive(false);
             GameButtons.SetActive(true);
         }
         else
@@ -63,5 +59,11 @@ public class ResearchChoice : MonoBehaviour
             new Rect(10, 70, 300, 30),
             "Research Goal: " + Goals[SelectedGoal]
         );
+    }
+
+    public void Conclusion()
+    {
+        ResearchUI.SetActive(false);
+        GameButtons.SetActive(true);
     }
 }

@@ -6,6 +6,7 @@ public class TimeManager : MonoBehaviour
     public float currentTimer = 0f;
     public Light _directionalLight;
     public Slider _timeSlider;
+    private ResearchChoice _researchChoice;
 
     [Header("Day/Night Images")]
     [SerializeField] private Sprite dayImage;
@@ -42,6 +43,8 @@ public class TimeManager : MonoBehaviour
         {
             handleImage = _timeSlider.handleRect.GetComponent<Image>();
         }
+
+        _researchChoice = GetComponent<ResearchChoice>();
     }
 
     public void Fasterplsss()
@@ -60,41 +63,50 @@ public class TimeManager : MonoBehaviour
 
     public void Update()
     {
-        // Timer laten lopen
+        DayNightCycle();
+        GoToConclusion();
+    }
+
+    public void DayNightCycle()
+    {
         currentTimer += Time.deltaTime * timeSpeed;
 
-        // Cyclus van 120 seconden
-        // 60 seconden dag, 60 seconden nacht
         float timecycle = (currentTimer % _maxTime) / _maxTime;
 
-        // Slider updaten
-        _timeSlider.value = timecycle;
+        if (_timeSlider != null)
+        {
+            _timeSlider.value = timecycle;
+        }
+
+        _directionalLight.color = Color.Lerp(Color.white, Color.black, timecycle);
 
         if (timecycle < 0.5f)
         {
-            // DAG: wit naar zwart
-            float t = timecycle * 2f;
+            // DAG -> NACHT
+            float t = timecycle / 0.5f;
 
-            _directionalLight.color = Color.Lerp(Color.white, Color.black, t);
 
             if (handleImage != null)
             {
                 handleImage.sprite = dayImage;
-                //sun Enable//
             }
-            else
+        }
+        else
+        {
+            if (handleImage != null)
             {
-                // NACHT: zwart naar wit
-                t = (timecycle - 0.5f) * 2f;
-
-                _directionalLight.color = Color.Lerp(Color.black, Color.white, t);
-
-                if (handleImage != null)
-                {
-                    handleImage.sprite = nightImage;
-                    //sun Disable//
-                }
+                handleImage.sprite = nightImage;
             }
+        }
+    }
+
+
+    public void GoToConclusion()
+    {
+        if (currentTimer >= _maxTime)
+        {
+            this.enabled = false; // Disable the TimeManager script to stop the Update loop
+            _researchChoice.Conclusion();
         }
     }
 }  
