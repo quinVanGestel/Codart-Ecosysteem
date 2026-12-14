@@ -4,14 +4,15 @@ public class SpeedUp : MonoBehaviour
 {
     public TimeManager TimeManager;
     public float boostedSpeed = 5f;
+    public float normalSpeed;
+   // public CarnivoreTest moveSpeed;
+   // public HerbivoreTest moveSpeed; 
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         
     }
-
-    // Update is called once per frame
+    
     void Update()
     {
         

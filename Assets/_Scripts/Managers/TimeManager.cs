@@ -4,11 +4,11 @@ using UnityEngine;
 
 public class TimeManager : MonoBehaviour
 {
+	public float TimePassedSeconds;
+    public float TimeScale { get; }                                                                                                 
     //backing field
     private static TimeManager _instance;
-    public float TimeScale { get; }                                                                                                 
     public static TimeManager Instance
-	public float TimePassedSeconds;
     {
         
         //when you try fetching the data in prop then return the backing field
@@ -39,7 +39,7 @@ public class TimeManager : MonoBehaviour
     {
        // if ()
        // {
-            GoFaster = TimeScale * amount;
+           // GoFaster = TimeScale * amount;
       //  }
     }
 }
