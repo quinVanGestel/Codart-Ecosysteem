@@ -1,9 +1,7 @@
 
-using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class ResearchChoice : MonoBehaviour
 {
@@ -11,64 +9,92 @@ public class ResearchChoice : MonoBehaviour
     public TMP_Dropdown GoalDropdown;
     public bool Confirmed = false;
 
-    public GameObject ConfirmButton;
-    public GameObject QuestionText;
-    public GameObject OrganismDropdown;
     public GameObject GameButtons;
+    public GameObject ResearchQuestion;
+    public GameObject ResearchUI;
+    public GameObject SunMoonSlider;
 
     [Header("Goal")]
     public int SelectedGoal = 0;
-    public List<string> Goals = new List<string>
-    {
-        "",
-        "Wat eten Wolven allemaal?",
-        "Herbivoren",
-        "Planten"
-    };
+    public List<string> Goals = new List<string>();
+
+    [Header("Conclusion")]
+    public TMP_Text ConclusionText;
+
+    [Header("Conclusion")]
+    public List<GameObject> ConclusionUI;
+
+    private bool concluded = false;
 
     private void Awake()
     {
         GameButtons.SetActive(false);
-        QuestionText.SetActive(true);
-        OrganismDropdown.SetActive(true);
-        ConfirmButton.SetActive(true);
+        ResearchQuestion.SetActive(false);
+        ResearchUI.SetActive(true);
+        SunMoonSlider.SetActive(false);
+
+        foreach (GameObject ui in ConclusionUI)
+        {
+            if (ui != null)
+                ui.SetActive(false);
+        }
     }
+
     private void Start()
     {
         GoalDropdown.ClearOptions();
-
         GoalDropdown.AddOptions(Goals);
 
         GoalDropdown.onValueChanged.AddListener(OnGoalChanged);
 
         OnGoalChanged(GoalDropdown.value);
     }
+
     public void ConfirmGoal()
     {
         if (SelectedGoal != 0)
         {
-            OrganismDropdown.SetActive(false);
-            ConfirmButton.SetActive(false);
-            QuestionText.SetActive(false);
+            Confirmed = true;
+
+            ResearchUI.SetActive(false);
             GameButtons.SetActive(true);
+            SunMoonSlider.SetActive(true);
         }
         else
         {
-            Debug.LogWarning("Please select a researchable goal before confirming.");
+            Debug.LogWarning("Selecteer eerst een onderzoeksdoel.");
         }
     }
 
     private void OnGoalChanged(int index)
     {
+        if (index < 0 || index >= Goals.Count)
+            return;
+
         SelectedGoal = index;
 
         Debug.Log("Ecosysteemdoel: " + Goals[SelectedGoal]);
     }
-    void OnGUI()
+
+
+    public void Conclusion()
     {
-        GUI.Label(
-            new Rect(10, 70, 300, 30),
-            "Research Goal: " + Goals[SelectedGoal]
-        );
+        GameButtons.SetActive(false);
+        ResearchUI.SetActive(false);
+        ResearchQuestion.SetActive(false);
+        SunMoonSlider.SetActive(false);
+
+        // Alle conclusion UI's uitzetten
+        foreach (GameObject ui in ConclusionUI)
+        {
+            ui.SetActive(false);
+        }
+
+        // Alleen de geselecteerde vraag activeren
+        if (SelectedGoal >= 0 && SelectedGoal < ConclusionUI.Count)
+        {
+            ConclusionUI[SelectedGoal].SetActive(true);
+        }
     }
+
 }
