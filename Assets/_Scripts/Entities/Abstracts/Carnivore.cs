@@ -20,7 +20,7 @@ public abstract class Carnivore : Animal, IEatMeat
 
     private GameObject _animal;
     private bool isEating;
-    private Starving _starving;
+    private Hunger _starving;
 
     private SoundManager _soundManager;
     private float _searchTimer;
@@ -31,7 +31,7 @@ public abstract class Carnivore : Animal, IEatMeat
     void Start()
     {
         _soundManager = GameObject.FindWithTag("SoundManager")?.GetComponent<SoundManager>();
-        _starving = GetComponent<Starving>();
+        _starving = GetComponent<Hunger>();
     }
 
     void Update()
@@ -81,8 +81,8 @@ public abstract class Carnivore : Animal, IEatMeat
             Carnivore carnivore =
                 animal.GetComponentInChildren<Carnivore>();
 
-            HerbivoreTest herbivore =
-                animal.GetComponentInChildren<HerbivoreTest>();
+            Herbivore herbivore =
+                animal.GetComponentInChildren<Herbivore>();
 
             // Geen andere dieren zonder eet-script.
             if (carnivore == null && herbivore == null)

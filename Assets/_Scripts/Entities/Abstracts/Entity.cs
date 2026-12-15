@@ -3,7 +3,7 @@ using EntityInterfaces;
 using UnityEngine;
 
 
-[RequireComponent(typeof(Starving))]
+[RequireComponent(typeof(Hunger))]
 public abstract class Entity : MonoBehaviour
 {
 

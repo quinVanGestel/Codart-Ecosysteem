@@ -18,7 +18,7 @@ public abstract class Herbivore : Animal, IEatPlants
     public float MaxEatingTime = 5f;
 
     public bool IsEating;
-    private Starving _starving;
+    private Hunger _starving;
 
     private GameObject _plant;
     private SoundManager _soundManager;
@@ -27,7 +27,7 @@ public abstract class Herbivore : Animal, IEatPlants
     void Start()
     {
         _soundManager = GameObject.FindWithTag("SoundManager")?.GetComponent<SoundManager>();
-        _starving = GetComponent<Starving>();
+        _starving = GetComponent<Hunger>();
     }
 
     void Update()

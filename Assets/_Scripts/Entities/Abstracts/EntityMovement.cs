@@ -1,7 +1,7 @@
 
 using UnityEngine;
 
-public class Patrol : MonoBehaviour
+public class EntityMovement : MonoBehaviour
 {
     [Header("Patrol Area")]
     public float XMin = -29.511f;

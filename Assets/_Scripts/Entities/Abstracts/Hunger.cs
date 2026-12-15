@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Starving : MonoBehaviour
+public class Hunger : MonoBehaviour
 {
     public float hungerLevel; // Hunger level of the entity
     public float hungerDecreaseRate = 1f; // Rate at which hunger decreases over time

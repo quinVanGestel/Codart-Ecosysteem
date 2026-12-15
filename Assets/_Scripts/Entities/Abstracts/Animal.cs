@@ -1,7 +1,7 @@
 using EntityInterfaces;
 using UnityEngine;
 
-[RequireComponent(typeof(Patrol))]
+[RequireComponent(typeof(EntityMovement))]
 public abstract class Animal : Entity, IAmAnimal
 {
 
