@@ -7,6 +7,7 @@ public class TimeManager : MonoBehaviour
 
     public Light _directionalLight;
     public Slider _timeSlider;
+    public GameObject Sun;
 
     public ResearchChoice _researchChoice;
 
@@ -119,10 +120,15 @@ public class TimeManager : MonoBehaviour
 
         if (handleImage != null)
         {
-            if (timecycle < 0.5f)
+            if (timecycle < 0.5f) {
                 handleImage.sprite = dayImage;
+                Sun.SetActive(true);
+                }
             else
+            {
                 handleImage.sprite = nightImage;
+                Sun.SetActive(false);
+            }
         }
     }
 

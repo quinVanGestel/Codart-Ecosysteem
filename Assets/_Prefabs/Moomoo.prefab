@@ -131,9 +131,6 @@ PrefabInstance:
       addedObject: {fileID: -5974800720154677004}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: df931ad06463d8e4f80a287b844538a3, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1057598821445960512}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: df931ad06463d8e4f80a287b844538a3, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 7982687656820322597}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: df931ad06463d8e4f80a287b844538a3, type: 3}
       insertIndex: -1
@@ -169,33 +166,6 @@ MonoBehaviour:
   MinEatingTime: 1
   MaxEatingTime: 5
   IsEating: 0
---- !u!54 &1057598821445960512
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5197439527623812260}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 80
-  m_CollisionDetection: 0
 --- !u!65 &7982687656820322597
 BoxCollider:
   m_ObjectHideFlags: 0
