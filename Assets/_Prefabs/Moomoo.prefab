@@ -138,15 +138,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: df931ad06463d8e4f80a287b844538a3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1743374029435041230}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: df931ad06463d8e4f80a287b844538a3, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1743374029435041231}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: df931ad06463d8e4f80a287b844538a3, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1743374029435041232}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: df931ad06463d8e4f80a287b844538a3, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1743374029435041233}
   m_SourcePrefab: {fileID: 100100000, guid: df931ad06463d8e4f80a287b844538a3, type: 3}
 --- !u!4 &4857927256882232862 stripped
 Transform:
@@ -167,17 +158,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 5197439527623812260}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6be5ca20a2f94bfbb7cfd57864c2d621, type: 3}
+  m_Script: {fileID: 11500000, guid: cab4862a525916245abfb459c3cd5a5b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Moomoo
-  _efficiency: 1
-  _energy: 40
-  _energyLossPerSecond: 1
-  _minimumEnergyForReproduction: 120
-  _amountOfEnergyGiveToChild: 60
-  _reproductionRadius: 5
-  _maxAgeSeconds: 300
-  _fertileAgeSeconds: 15
+  m_EditorClassIdentifier: Assembly-CSharp::HerbivoreTest
+  MoveSpeed: 3
+  RotationSpeed: 5
+  DetectionRange: 10
+  EatDistance: 1
+  SearchInterval: 0.5
+  MinEatingTime: 1
+  MaxEatingTime: 5
+  IsEating: 0
 --- !u!54 &1057598821445960512
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -235,58 +226,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 5197439527623812260}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b6f64954c947e4846bbb4ef0f6217677, type: 3}
+  m_Script: {fileID: 11500000, guid: 2443c808cc9670a41bcb7c5bd2ac4b79, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EntityMovement
-  _xMin: -29.511
-  _zMin: -14.41
-  _xMax: 28.25
-  _zMax: 13.14
-  _moveSpeed: 3
-  _rotationSpeed: 5
-  _stoppingDistance: 0.1
-  _minWaitTime: 0.5
-  _maxWaitTime: 2
-  _minTravelTime: 2
-  _maxTravelTime: 5
---- !u!114 &1743374029435041231
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5197439527623812260}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7ee7cde095494de0943fd5abc6854408, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EntityColliderCalculations
---- !u!114 &1743374029435041232
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5197439527623812260}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a8893489f99489791e0334091c4d2de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EntityTargetSelector
-  _detectionRange: 10
-  _searchInterval: 0.5
---- !u!114 &1743374029435041233
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5197439527623812260}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 468596a5be274f86bb924e398837b98b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EntityFeeder
-  _eatDistance: 1
-  _minEatingTime: 1
-  _maxEatingTime: 5
+  m_EditorClassIdentifier: Assembly-CSharp::Starving
+  hungerLevel: 0
+  hungerDecreaseRate: 1
+  AnimalType: Herbivore
