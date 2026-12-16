@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-[RequireComponent(typeof(Hunger))]
+[RequireComponent(typeof(EntityEnergy))]
 [RequireComponent(typeof(Reproduction))]
 public abstract class Entity : MonoBehaviour
 {
@@ -67,7 +67,7 @@ public abstract class Entity : MonoBehaviour
         }
     }
 
-    private void Die()
+    public void Die()
     {
         Destroy(gameObject);
     }
