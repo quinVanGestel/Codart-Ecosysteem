@@ -10,11 +10,12 @@ TagManager:
   - Plants
   - Animals
   - paprika
+  - Light
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Solid
   - Water
   - UI
   - 
