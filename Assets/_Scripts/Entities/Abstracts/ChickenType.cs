@@ -6,11 +6,17 @@ public class ChickhenType : MonoBehaviour
     [SerializeField] public Material[] Materials;
 
     [Header("Renderer")]
-    [SerializeField] public Renderer TargetRenderer;
+    [SerializeField] public Renderer _targetRenderer;
 
     private void Awake()
     {
-        int randomIndex = Random.Range(0, 2);
-        TargetRenderer.material = Materials[randomIndex];
+        _targetRenderer = GetComponent<Renderer>();
+        int randomIndex = Random.Range(1, 5);
+        if (randomIndex < 4)
+            _targetRenderer.material = Materials[0];
+        else
+            _targetRenderer.material = Materials[1];
+        ;
+
     }
 }

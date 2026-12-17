@@ -181,7 +181,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Planten en Dieren
+  m_text: Konijnen
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 83316c15216664e4db655c31a20c87c8, type: 2}
   m_sharedMaterial: {fileID: -8450861686069111642, guid: 83316c15216664e4db655c31a20c87c8, type: 2}
@@ -1010,7 +1010,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Dieren
+  m_text: Wolven
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 83316c15216664e4db655c31a20c87c8, type: 2}
   m_sharedMaterial: {fileID: -8450861686069111642, guid: 83316c15216664e4db655c31a20c87c8, type: 2}
@@ -3853,7 +3853,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Planten
+  m_text: Kippen
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 83316c15216664e4db655c31a20c87c8, type: 2}
   m_sharedMaterial: {fileID: -8450861686069111642, guid: 83316c15216664e4db655c31a20c87c8, type: 2}
@@ -4735,7 +4735,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Ze eten niet!
+  m_text: 'Koeien
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 83316c15216664e4db655c31a20c87c8, type: 2}
   m_sharedMaterial: {fileID: -8450861686069111642, guid: 83316c15216664e4db655c31a20c87c8, type: 2}
@@ -5223,7 +5225,7 @@ PrefabInstance:
       objectReference: {fileID: 909270954}
     - target: {fileID: 5741893066921578437, guid: bbb5e846f686e0d44a0f91c32a36a405, type: 3}
       propertyPath: _maxDayTime
-      value: 6
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 5741893066921578437, guid: bbb5e846f686e0d44a0f91c32a36a405, type: 3}
       propertyPath: _timeSlider
@@ -5235,7 +5237,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5741893066921578437, guid: bbb5e846f686e0d44a0f91c32a36a405, type: 3}
       propertyPath: _endProgressTime
-      value: 12
+      value: 120
       objectReference: {fileID: 0}
     - target: {fileID: 5741893066921578437, guid: bbb5e846f686e0d44a0f91c32a36a405, type: 3}
       propertyPath: _directionalLight
