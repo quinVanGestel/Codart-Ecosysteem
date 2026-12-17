@@ -5,6 +5,11 @@ using UnityEngine;
 public class EntityEnergy : MonoBehaviour
 {
     private Entity entityReference;
+    private Entity _entityReferenceBackingField;
+    private Entity EntityReference
+    {
+        get { return _entityReferenceBackingField ??= GetComponent<Entity>(); }
+    }
 
     private float _energyBackingFieldDontTouch;
     public float Energy
@@ -29,9 +34,9 @@ public class EntityEnergy : MonoBehaviour
 
     private void StarveCheck()
     {
-        if (Energy <= 0f)
+        if (Energy < 0f)
         {
-            entityReference.Die();
+            EntityReference.Die();
         }
     }
 
