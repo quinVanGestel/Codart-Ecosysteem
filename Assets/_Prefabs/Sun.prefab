@@ -132,7 +132,7 @@ MonoBehaviour:
   _energyPerSecond: 1000
   _layerMask:
     serializedVersion: 2
-    m_Bits: 36
+    m_Bits: 8
   _maxDistance: 200
   DebugMode: 1
 --- !u!114 &7100583886209365470

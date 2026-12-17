@@ -644,10 +644,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Sun
       objectReference: {fileID: 0}
-    - target: {fileID: 6472907259004669650, guid: 04ab8913c88d4284b9a5108a2054e5ef, type: 3}
-      propertyPath: _energyPerSecond
-      value: 1000
-      objectReference: {fileID: 0}
     - target: {fileID: 7100583886209365470, guid: 04ab8913c88d4284b9a5108a2054e5ef, type: 3}
       propertyPath: _topRightAnchor
       value: 
