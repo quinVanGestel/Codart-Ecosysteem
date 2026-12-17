@@ -203,4 +203,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Starving
   hungerLevel: 0
   hungerDecreaseRate: 1
-  AnimalType: Herbivore
+  AnimalType: Chicken

@@ -1,6 +1,7 @@
 
-using UnityEngine;
 using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
 
 public class OrganismSpawner : MonoBehaviour
 {
@@ -26,6 +27,9 @@ public class OrganismSpawner : MonoBehaviour
     public int EcoSystemCap = 50;
 
     private List<GameObject> _inEcosystem = new List<GameObject>();
+
+    [Header("Text")]
+    public TMP_Text OrganismsTxt;
 
     public void SelectSpawnableObject(int index, string type)
     {
@@ -106,26 +110,8 @@ public class OrganismSpawner : MonoBehaviour
         if (_soundManager != null)
             _soundManager.Placesfx(selectedObjectIndex);
     }
-
-    public int GetOrganismCount()
+    void Update()
     {
-        _inEcosystem.RemoveAll(obj => obj == null);
-        return _inEcosystem.Count;
-    }
-
-    private void OnGUI()
-    {
-        GUI.Label(
-            new Rect(10, 40, 300, 30),
-            "Organisms: " + GetOrganismCount() + " / " + EcoSystemCap
-        );
-
-        if (selectedPrefab != null)
-        {
-            GUI.Label(
-                new Rect(10, 100, 300, 30),
-                "Selected: " + selectedPrefab.name
-            );
-        }
+        OrganismsTxt.text = "Organisms: " + _inEcosystem.Count + " / " + EcoSystemCap;
     }
 }
