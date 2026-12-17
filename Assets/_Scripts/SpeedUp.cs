@@ -21,16 +21,16 @@ public class SpeedUp : MonoBehaviour
     public void Holding()
     {   //speeds up the time to 10 when its held
         isPressed = true;
-        TimeManager.timeSpeed = boostedSpeed;
-        Debug.Log(TimeManager.timeSpeed);
+        TimeManager.TimeSpeed = boostedSpeed;
+        Debug.Log(TimeManager.TimeSpeed);
         
     }
     
     public void Released()
     {   //puts the time back to nromal after its been released
         isPressed = false; 
-        TimeManager.timeSpeed = normalSpeed;
-        Debug.Log(TimeManager.timeSpeed);
+        TimeManager.TimeSpeed = normalSpeed;
+        Debug.Log(TimeManager.TimeSpeed);
     }
 
     public void Update()

@@ -16,7 +16,7 @@ public class TimeManager : MonoBehaviour
     [SerializeField] private float _maxTime = 120f;
     [SerializeField] private float _amount = 2f;
 
-    private float timeSpeed = 1f;
+    public float TimeSpeed = 1f;
     private Image handleImage;
 
     private static TimeManager _instance;
@@ -47,16 +47,16 @@ public class TimeManager : MonoBehaviour
 
     public void Fasterplsss()
     {
-        timeSpeed *= _amount;
+        TimeSpeed *= _amount;
     }
 
     public void Slowerplsss()
     {
-        timeSpeed /= _amount;
+        TimeSpeed /= _amount;
     }
     public void ResetSpeed()
     {
-        timeSpeed = 1f;
+        TimeSpeed = 1f;
     }
 
     public void Update()
@@ -66,8 +66,8 @@ public class TimeManager : MonoBehaviour
     }
 
     public void DayNightCycle()
-    {
-        currentTimer += Time.deltaTime * timeSpeed;
+    {   
+        currentTimer += Time.deltaTime * TimeSpeed;
 
         float timecycle = (currentTimer % _maxTime) / _maxTime;
 
