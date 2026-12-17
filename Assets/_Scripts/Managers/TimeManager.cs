@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public class TimeManager : MonoBehaviour
 {
-    public float currentTimer = 0f;
+    public float currentTimer = 1f;
     public Light _directionalLight;
     public Slider _timeSlider;
 
@@ -14,7 +14,7 @@ public class TimeManager : MonoBehaviour
     [Header("Time Settings")]
     [SerializeField] private float _amount = 2f;
 
-    private float timeSpeed = 1f;
+    public float timeSpeed = 1f;
     private Image handleImage;
 
     private static TimeManager _instance;
@@ -58,13 +58,15 @@ public float TimePassedSeconds => currentTimer;
 
     public void Update()
     {
+        Debug.Log(Time.deltaTime);
         // Timer laten lopen
         currentTimer += Time.deltaTime * timeSpeed;
+        Debug.Log(currentTimer);
 
         // Cyclus van 120 seconden
         // 60 seconden dag, 60 seconden nacht
         float timecycle = (currentTimer % 120f) / 120f;
-
+        
         // Slider updaten
         _timeSlider.value = timecycle;
 
