@@ -17,7 +17,7 @@ public class OrganismSpawner : MonoBehaviour
     private int selectedObjectIndex = -1;
 
     [Header("Spawning")]
-    public float SpawnHeight = 24f;
+    [SerializeField] private float SpawnOffset = 0.02f;
 
     [Header("Random Rotation")]
     public float RandomRotation = 360f;
@@ -82,13 +82,18 @@ public class OrganismSpawner : MonoBehaviour
             screenPosition,
             _inEcosystem,
             out Vector3 spawnPosition))
+        {
             return;
+        }
 
-        spawnPosition.y = transform.position.y + SpawnHeight;
+        // Preserve the actual ground position.
+        spawnPosition += Vector3.up * SpawnOffset;
 
+        // Random Y rotation.
         Vector3 rotation = selectedPrefab.transform.eulerAngles;
         rotation.y += Random.Range(0f, RandomRotation);
 
+        // Spawn organism.
         GameObject newObject = Instantiate(
             selectedPrefab,
             spawnPosition,
@@ -97,6 +102,7 @@ public class OrganismSpawner : MonoBehaviour
 
         _inEcosystem.Add(newObject);
 
+        // Play placement sound.
         if (_soundManager != null)
             _soundManager.Placesfx(selectedObjectIndex);
     }
@@ -107,7 +113,7 @@ public class OrganismSpawner : MonoBehaviour
         return _inEcosystem.Count;
     }
 
-    void OnGUI()
+    private void OnGUI()
     {
         GUI.Label(
             new Rect(10, 40, 300, 30),
