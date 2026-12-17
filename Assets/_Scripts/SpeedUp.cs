@@ -37,7 +37,7 @@ public class SpeedUp : MonoBehaviour
     {
         if (isPressed)
         {
-            Debug.Log(TimeManager.currentTimer);
+            Debug.Log(TimeManager.CurrentTimer);
 
         }
     }

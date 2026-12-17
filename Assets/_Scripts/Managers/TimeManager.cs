@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public class TimeManager : MonoBehaviour
 {
-    public float currentTimer = 0f;
+    public float CurrentTimer = 1f;
     public Light _directionalLight;
     public Slider _timeSlider;
     public ResearchChoice _researchChoice;
@@ -33,7 +33,7 @@ public class TimeManager : MonoBehaviour
         }
     }
 
-    public float TimePassedSeconds => currentTimer;
+    public float TimePassedSeconds => CurrentTimer;
 
     void Awake()
     {
@@ -67,9 +67,9 @@ public class TimeManager : MonoBehaviour
 
     public void DayNightCycle()
     {   
-        currentTimer += Time.deltaTime * TimeSpeed;
+        CurrentTimer += Time.deltaTime * TimeSpeed;
 
-        float timecycle = (currentTimer % _maxTime) / _maxTime;
+        float timecycle = (CurrentTimer % _maxTime) / _maxTime;
 
         if (_timeSlider != null)
         {
@@ -101,7 +101,7 @@ public class TimeManager : MonoBehaviour
 
     public void GoToConclusion()
     {
-        if (currentTimer >= _maxTime)
+        if (CurrentTimer >= _maxTime)
         {
             this.enabled = false; // Disable the TimeManager script to stop the Update loop
             _researchChoice.Conclusion();
