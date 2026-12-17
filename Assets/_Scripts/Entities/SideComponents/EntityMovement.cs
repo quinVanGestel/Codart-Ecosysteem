@@ -16,7 +16,8 @@ public class EntityMovement : MonoBehaviour
 
     public void EntitySpotted(Entity entity)
     {
-
+        Vector3 entityPosition = entity.gameObject.transform.position;
+        NavMeshReference.destination = entityPosition;
     }
 
 }
