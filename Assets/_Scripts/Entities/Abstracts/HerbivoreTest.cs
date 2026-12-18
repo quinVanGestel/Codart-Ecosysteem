@@ -23,9 +23,12 @@ public class HerbivoreTest : MonoBehaviour
     private GameObject _plant;
     private SoundManager _soundManager;
     private float _searchTimer;
+    private TimeManager _timeManager;
 
     void Start()
     {
+        _timeManager = GameObject.FindWithTag("TimeManager")?.GetComponent<TimeManager>();
+
         _soundManager = GameObject.FindWithTag("SoundManager")?.GetComponent<SoundManager>();
         _starving = GetComponent<Starving>();
     }
@@ -162,14 +165,14 @@ public class HerbivoreTest : MonoBehaviour
             transform.rotation = Quaternion.Slerp(
                 transform.rotation,
                 targetRotation,
-                RotationSpeed * Time.deltaTime
+                RotationSpeed * (_timeManager != null ? _timeManager.TimeSpeed : 1f) * Time.deltaTime
             );
         }
 
         transform.position = Vector3.MoveTowards(
             transform.position,
             targetPosition,
-            MoveSpeed * Time.deltaTime
+            MoveSpeed * (_timeManager != null ? _timeManager.TimeSpeed : 1f) * Time.deltaTime
         );
     }
 

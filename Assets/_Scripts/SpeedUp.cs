@@ -5,14 +5,15 @@ using UnityEngine.EventSystems;
 
 public class SpeedUp : MonoBehaviour
 {
-    [SerializeField] private TimeManager TimeManager;
+    public TimeManager _timeManager;
     public float boostedSpeed = 10f;
-    public bool isPressed;
-    private float normalSpeed = 1f;
+    public float NormalSpeed = 1f;
+    public bool IsPressed;
 
     public void Start()
     {
-        if (TimeManager == null )
+
+        if (_timeManager == null)
         {
             Debug.Log("null");
         }
@@ -20,24 +21,24 @@ public class SpeedUp : MonoBehaviour
 
     public void Holding()
     {   //speeds up the time to 10 when its held
-        isPressed = true;
-        TimeManager.TimeSpeed = boostedSpeed;
-        Debug.Log(TimeManager.TimeSpeed);
-        
+        IsPressed = true;
+        _timeManager.TimeSpeed = boostedSpeed;
+        Debug.Log(_timeManager.TimeSpeed);
+
     }
-    
+
     public void Released()
     {   //puts the time back to nromal after its been released
-        isPressed = false; 
-        TimeManager.TimeSpeed = normalSpeed;
-        Debug.Log(TimeManager.TimeSpeed);
+        IsPressed = false;
+        _timeManager.TimeSpeed = NormalSpeed;
+        Debug.Log(_timeManager.TimeSpeed);
     }
 
     public void Update()
     {
-        if (isPressed)
+        if (IsPressed)
         {
-            Debug.Log(TimeManager.currentTimer);
+            Debug.Log(_timeManager.StartProgressTime);
 
         }
     }

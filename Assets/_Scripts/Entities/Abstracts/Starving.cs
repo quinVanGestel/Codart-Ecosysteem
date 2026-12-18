@@ -8,15 +8,25 @@ public class Starving : MonoBehaviour
 
     void Start()
     {
-        if (AnimalType == "Herbivore")
+        if (AnimalType == "Chicken" || AnimalType == "Bunny")
         {
             hungerLevel = Random.Range(30f, 50f);
             hungerDecreaseRate = 1f;
         }
+        if (AnimalType == "Cow")
+        {
+            hungerLevel = 60f;
+            hungerDecreaseRate = 1f;
+        }
         else if (AnimalType == "Carnivore")
         {
-            hungerLevel = Random.Range(50f, 70f);
-            hungerDecreaseRate = 3f;
+            hungerLevel = Random.Range(50f, 60f);
+            hungerDecreaseRate = 2f;
+        }
+        else if (AnimalType == "Plants")
+        {
+            hungerLevel = 80f;
+            hungerDecreaseRate = 2f;
         }
         else  {
             Debug.LogWarning("the string is not added to this object");
