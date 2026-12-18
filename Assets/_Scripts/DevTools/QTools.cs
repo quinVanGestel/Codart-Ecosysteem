@@ -254,4 +254,15 @@ public static class QTools
         return value;
     }
 
+    public static Vector3 getRandomNormalisedHorizontalDirectionWithinFOV(Transform origin, float fieldOfViewDegrees)
+    {
+        float halfFov = fieldOfViewDegrees * 0.5f;
+        float angle = UnityEngine.Random.Range(-halfFov, halfFov);
+
+        Quaternion rotation = Quaternion.AngleAxis(angle, origin.up);
+
+        Vector3 randomRayDirection = rotation * origin.forward;
+        return randomRayDirection.normalized;
+    }
+
 }
