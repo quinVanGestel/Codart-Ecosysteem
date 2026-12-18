@@ -9,6 +9,11 @@ public class SoundManager : MonoBehaviour
     [Header("Eating Sounds")]
     public AudioSource EatSound;
 
+
+    [Header("Quiz Sounds")]
+    public AudioSource CorrectSound;
+    public AudioSource IncorrectSound;
+
     public void Placesfx(int organismIndex)
     {
         if (organismIndex >= 0)
@@ -27,6 +32,30 @@ public class SoundManager : MonoBehaviour
         else
         {
             Debug.LogWarning("EatSound is missing!");
+        }
+    }
+
+    public void PlayCorrectSound()
+    {
+        if (CorrectSound != null && CorrectSound.clip != null)
+        {
+            CorrectSound.PlayOneShot(CorrectSound.clip);
+        }
+        else
+        {
+            Debug.LogWarning("CorrectSound is missing!");
+        }
+    }
+
+    public void PlayIncorrectSound()
+    {
+        if (IncorrectSound != null && IncorrectSound.clip != null)
+        {
+            IncorrectSound.PlayOneShot(IncorrectSound.clip);
+        }
+        else
+        {
+            Debug.LogWarning("IncorrectSound is missing!");
         }
     }
 }

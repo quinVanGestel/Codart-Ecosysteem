@@ -83,6 +83,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 840d2ea5742ca884ba1643d72258b7e4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 489174305813222918}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 840d2ea5742ca884ba1643d72258b7e4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -7368002355259277988}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 840d2ea5742ca884ba1643d72258b7e4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4997815904777165790}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 840d2ea5742ca884ba1643d72258b7e4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5226707639239635369}
   m_SourcePrefab: {fileID: 100100000, guid: 840d2ea5742ca884ba1643d72258b7e4, type: 3}
 --- !u!4 &1436898750113808162 stripped
 Transform:
@@ -110,6 +119,11 @@ MonoBehaviour:
   YellowPaprika: {fileID: 8982464347897840303}
   RedPaprika: {fileID: 4088917701648261256}
   GrowthStage: 0
+  _growthTime: 5
+  growthSpeed: 0.2
+  GreenMaxScale: 0.534795
+  YellowMaxScale: 0.71306
+  RedMaxScale: 0.891325
 --- !u!65 &489174305813222918
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -129,8 +143,69 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.8472891, y: 1.0203382, z: 1.0380486}
-  m_Center: {x: -0.15853119, y: 0.48082647, z: 0.09562044}
+  m_Size: {x: 0.8472891, y: 0.9564731, z: 1.0380486}
+  m_Center: {x: -0.15853119, y: 0.512759, z: 0.09562045}
+--- !u!114 &-7368002355259277988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1782074566039578008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2443c808cc9670a41bcb7c5bd2ac4b79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Starving
+  hungerLevel: 0
+  hungerDecreaseRate: 1
+  AnimalType: Plants
+--- !u!114 &4997815904777165790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1782074566039578008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4af62a647d2f2cd459f1ffb1f21c72b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HerbivoreFood
+  _efficiency: 0
+  _energy: 0
+  _minimumEnergyForReproduction: 0
+  _amountOfEnergyGiveToChild: 0
+  _reproductionRadius: 0
+  _maxAgeSeconds: 0
+  _fertileAgeSeconds: 0
+--- !u!54 &5226707639239635369
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1782074566039578008}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1001 &1548397775230974513
 PrefabInstance:
   m_ObjectHideFlags: 0

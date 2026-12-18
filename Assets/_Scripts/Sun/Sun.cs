@@ -7,18 +7,22 @@ public class Sun : MonoBehaviour
     [SerializeField] private float _raysPerSecond;
     [Tooltip("The amount of energy the sun sends to the land every second. Will never be any more or any less than this number. If the land were completely covered in plants, this number is the amount of energy that would enter the system.")]
     [SerializeField] private float _energyPerSecond;
+
     private float _energyPerRay
     {
         get
         {
             if (_raysPerSecond == 0)
             {
-                return _energyPerSecond;
+                return _energyPerSecond * Efficiency;   // Q: Odd and unintuitive but I gotta put something here ¯\_(ツ)_/¯
             }
 
-            return _energyPerSecond / _raysPerSecond;
+            return (_energyPerSecond / _raysPerSecond) * Efficiency;
         }
     }
+
+    [Range(0f, 1f)]
+    public float Efficiency;
 
     [SerializeField] private LayerMask _layerMask;
     private float _timeSinceLastRay;

@@ -1,11 +1,13 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 
 public class TimeManager : MonoBehaviour
 {
-    public float currentTimer = 0f;
     public Light _directionalLight;
     public Slider _timeSlider;
+    public GameObject Sun;
+
     public ResearchChoice _researchChoice;
 
     [Header("Day/Night Images")]
@@ -13,11 +15,18 @@ public class TimeManager : MonoBehaviour
     [SerializeField] private Sprite nightImage;
 
     [Header("Time Settings")]
-    [SerializeField] private float _maxTime = 120f;
+    public float StartProgressTime = 0f;
+    public float StartDayTime = 0f;
+
+    [SerializeField] private float _endProgressTime = 120f;
+    [SerializeField] private float _endDayTime = 60f;
+
     [SerializeField] private float _amount = 2f;
 
-    private float timeSpeed = 1f;
+    public float TimeSpeed = 1f;
     private Image handleImage;
+
+    private bool timerRunning = false;
 
     private static TimeManager _instance;
 
@@ -33,78 +42,126 @@ public class TimeManager : MonoBehaviour
         }
     }
 
-    public float TimePassedSeconds => currentTimer;
+    public float TimePassedSeconds => StartProgressTime;
 
-    void Awake()
+    private void Awake()
     {
         Instance = this;
 
+        _researchChoice = FindObjectOfType<ResearchChoice>();
+
+        if (_researchChoice == null)
+            Debug.LogError("ResearchChoice niet gevonden!");
+
         if (_timeSlider != null && _timeSlider.handleRect != null)
-        {
             handleImage = _timeSlider.handleRect.GetComponent<Image>();
-        }
+
+        timerRunning = false;
+        StartProgressTime = 0f;
+        StartDayTime = 0f;
     }
 
-    public void Fasterplsss()
+    private void Update()
     {
-        timeSpeed *= _amount;
-    }
+        if (!timerRunning)
+            return;
 
-    public void Slowerplsss()
-    {
-        timeSpeed /= _amount;
-    }
-    public void ResetSpeed()
-    {
-        timeSpeed = 1f;
-    }
-
-    public void Update()
-    {
         DayNightCycle();
         GoToConclusion();
     }
 
-    public void DayNightCycle()
+    public void StartTimer()
     {
-        currentTimer += Time.deltaTime * timeSpeed;
+        StartProgressTime = 0f;
+        StartDayTime = 0f;
+        timerRunning = true;
 
-        float timecycle = (currentTimer % _maxTime) / _maxTime;
-
-        if (_timeSlider != null)
-        {
-            _timeSlider.value = timecycle;
-        }
-
-        _directionalLight.color = Color.Lerp(Color.white, Color.black, timecycle);
-
-        if (timecycle < 0.5f)
-        {
-            // DAG -> NACHT
-            float t = timecycle / 0.5f;
-
-
-            if (handleImage != null)
-            {
-                handleImage.sprite = dayImage;
-            }
-        }
-        else
-        {
-            if (handleImage != null)
-            {
-                handleImage.sprite = nightImage;
-            }
-        }
+        Debug.Log("Timer gestart!");
     }
 
+    public void StopTimer()
+    {
+        timerRunning = false;
+        Debug.Log("Timer gestopt!");
+    }
+
+    public void Fasterplsss()
+    {
+        TimeSpeed *= _amount;
+    }
+
+    public void Slowerplsss()
+    {
+        TimeSpeed /= _amount;
+    }
+
+    public void ResetSpeed()
+    {
+        TimeSpeed = 1f;
+    }
+    public void DayNightCycle()
+    {
+        if (_endDayTime <= 0f)
+            return;
+
+        // Algemene progress blijft doorlopen
+        StartProgressTime += Time.deltaTime * TimeSpeed;
+
+        // Zonlicht loopt van 0 tot 20 en reset daarna
+        StartDayTime += Time.deltaTime * TimeSpeed;
+
+        if (StartDayTime >= _endDayTime)
+            StartDayTime = 0f;
+
+        float progress = Mathf.Clamp01(StartProgressTime / _endProgressTime);
+
+        // Dag/nacht op basis van de 20 seconden cyclus
+        float sunmoonshine = StartDayTime / _endDayTime;
+
+        if (_timeSlider != null)
+            _timeSlider.value = progress;
+
+        bool isDay = sunmoonshine < 0.5f;
+
+        if (_directionalLight != null)
+            _directionalLight.color = isDay ? Color.white : Color.black;
+
+        if (handleImage != null)
+            handleImage.sprite = isDay ? dayImage : nightImage;
+
+        if (Sun != null)
+            Sun.SetActive(isDay);
+    }
 
     public void GoToConclusion()
     {
-        if (currentTimer >= _maxTime)
+        if (StartProgressTime >= _endProgressTime)
         {
-            this.enabled = false; // Disable the TimeManager script to stop the Update loop
-            _researchChoice.Conclusion();
+            // Alles stoppen
+            StopTimer();
+
+            // Zonlicht uitschakelen
+            if (Sun != null)
+                Sun.SetActive(false);
+
+            if (_directionalLight != null)
+                _directionalLight.enabled = false;
+
+            // Progress op maximum zetten
+            StartProgressTime = _endProgressTime;
+
+            if (_timeSlider != null)
+                _timeSlider.value = 1f;
+
+            // Naar de resourcevraag
+            if (_researchChoice != null)
+            {
+                _researchChoice.Conclusion();
+            }
+            else
+            {
+                Debug.LogError("ResearchChoice ontbreekt!");
+            }
         }
     }
-}  
+}
