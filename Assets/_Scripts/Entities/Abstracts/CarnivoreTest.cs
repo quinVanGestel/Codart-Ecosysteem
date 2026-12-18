@@ -23,6 +23,7 @@ public class CarnivoreTest : MonoBehaviour
     private Starving _starving;
 
     private SoundManager _soundManager;
+    private TimeManager _timeManager;
     private float _searchTimer;
 
     private static HashSet<GameObject> claimedAnimals =
@@ -31,6 +32,7 @@ public class CarnivoreTest : MonoBehaviour
     void Start()
     {
         _soundManager = GameObject.FindWithTag("SoundManager")?.GetComponent<SoundManager>();
+        _timeManager = GameObject.FindWithTag("TimeManager")?.GetComponent<TimeManager>();
         _starving = GetComponent<Starving>();
     }
 
@@ -198,14 +200,14 @@ public class CarnivoreTest : MonoBehaviour
             transform.rotation = Quaternion.Slerp(
                 transform.rotation,
                 targetRotation,
-                RotationSpeed * Time.deltaTime
+                RotationSpeed * (_timeManager != null ? _timeManager.TimeSpeed : 1f) * Time.deltaTime
             );
         }
 
         transform.position = Vector3.MoveTowards(
             transform.position,
             targetPosition,
-            MoveSpeed * Time.deltaTime
+            MoveSpeed * (_timeManager != null ? _timeManager.TimeSpeed : 1f) * Time.deltaTime
         );
     }
 

@@ -18,6 +18,7 @@ public class ResearchChoice : MonoBehaviour
     private GameObject _researchUI;
     private GameObject _sunMoonSlider;
     private GameObject _questionButtons;
+    private GameObject _speedUpButton;
 
     public GameObject ResourceTextQuestion;
 
@@ -48,6 +49,7 @@ public class ResearchChoice : MonoBehaviour
         _researchUI = _canvas.transform.Find("ResearchStart")?.gameObject;
         _sunMoonSlider = _canvas.transform.Find("Slider")?.gameObject;
         _questionButtons = _canvas.transform.Find("VraagButtons")?.gameObject;
+        _speedUpButton = _canvas.transform.Find("SpeedUpButton")?.gameObject;
 
         // Dropdown ophalen
         if (_researchUI != null)
@@ -85,9 +87,11 @@ public class ResearchChoice : MonoBehaviour
         }
 
         // BEGINSTATUS VAN DE SCENE
-        SetActive(_gameButtons, true);
+        SetActive(_gameButtons, false);
+        SetActive(_speedUpButton, false);
         SetActive(_researchUI, false);
         SetActive(_questionButtons, false);
+
         SetActive(_sunMoonSlider, true);
         SetActive(ResourceTextQuestion, true);
 
@@ -123,12 +127,13 @@ public class ResearchChoice : MonoBehaviour
             Debug.LogWarning("Onderzoek is al gestart!");
             return;
         }
-
         SetActive(_gameButtons, false);
-        SetActive(_researchUI, true);
+        SetActive(_speedUpButton, false);
         SetActive(_sunMoonSlider, false);
         SetActive(_questionButtons, false);
         SetActive(ResourceTextQuestion, false);
+
+        SetActive(_researchUI, true);
 
         Debug.Log("Research UI geopend!");
     }
@@ -161,6 +166,7 @@ public class ResearchChoice : MonoBehaviour
         SetActive(ResourceTextQuestion, false);
         SetActive(_gameButtons, true);
         SetActive(_sunMoonSlider, true);
+        SetActive(_speedUpButton, true);
 
         // Alle vragen verborgen houden
         SetQuestionsActive(false);

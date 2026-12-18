@@ -160,6 +160,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fdb83f9fa9b303049aae695526062964, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7972734241300241669}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fdb83f9fa9b303049aae695526062964, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5882024095911649219}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fdb83f9fa9b303049aae695526062964, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7145987093709498214}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fdb83f9fa9b303049aae695526062964, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6010985279716075058}
   m_SourcePrefab: {fileID: 100100000, guid: fdb83f9fa9b303049aae695526062964, type: 3}
 --- !u!4 &3770383749143687296 stripped
 Transform:
@@ -186,3 +195,70 @@ MonoBehaviour:
   hungerLevel: 0
   hungerDecreaseRate: 1
   AnimalType: Plants
+--- !u!114 &5882024095911649219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4546604446505577018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4af62a647d2f2cd459f1ffb1f21c72b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HerbivoreFood
+  _efficiency: 0
+  _energy: 0
+  _minimumEnergyForReproduction: 0
+  _amountOfEnergyGiveToChild: 0
+  _reproductionRadius: 0
+  _maxAgeSeconds: 0
+  _fertileAgeSeconds: 0
+--- !u!135 &7145987093709498214
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4546604446505577018}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 1.387872
+  m_Center: {x: 0.04500228, y: -0.07035482, z: -0.064522386}
+--- !u!54 &6010985279716075058
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4546604446505577018}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 90
+  m_CollisionDetection: 0

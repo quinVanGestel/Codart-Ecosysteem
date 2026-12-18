@@ -15,15 +15,15 @@ public class TimeManager : MonoBehaviour
     [SerializeField] private Sprite nightImage;
 
     [Header("Time Settings")]
-    public float ProgressTime = 0f;
-    public float _sunMoonTime = 0f;
+    public float StartProgressTime = 0f;
+    public float StartDayTime = 0f;
 
-    [SerializeField] private float _endProgressTime = 40f;
-    [SerializeField] private float _maxDayTime = 20f;
+    [SerializeField] private float _endProgressTime = 120f;
+    [SerializeField] private float _endDayTime = 60f;
 
     [SerializeField] private float _amount = 2f;
 
-    private float timeSpeed = 1f;
+    public float TimeSpeed = 1f;
     private Image handleImage;
 
     private bool timerRunning = false;
@@ -42,7 +42,7 @@ public class TimeManager : MonoBehaviour
         }
     }
 
-    public float TimePassedSeconds => ProgressTime;
+    public float TimePassedSeconds => StartProgressTime;
 
     private void Awake()
     {
@@ -57,8 +57,8 @@ public class TimeManager : MonoBehaviour
             handleImage = _timeSlider.handleRect.GetComponent<Image>();
 
         timerRunning = false;
-        ProgressTime = 0f;
-        _sunMoonTime = 0f;
+        StartProgressTime = 0f;
+        StartDayTime = 0f;
     }
 
     private void Update()
@@ -72,8 +72,8 @@ public class TimeManager : MonoBehaviour
 
     public void StartTimer()
     {
-        ProgressTime = 0f;
-        _sunMoonTime = 0f;
+        StartProgressTime = 0f;
+        StartDayTime = 0f;
         timerRunning = true;
 
         Debug.Log("Timer gestart!");
@@ -87,37 +87,36 @@ public class TimeManager : MonoBehaviour
 
     public void Fasterplsss()
     {
-        timeSpeed *= _amount;
+        TimeSpeed *= _amount;
     }
 
     public void Slowerplsss()
     {
-        timeSpeed /= _amount;
+        TimeSpeed /= _amount;
     }
 
     public void ResetSpeed()
     {
-        timeSpeed = 1f;
+        TimeSpeed = 1f;
     }
-
     public void DayNightCycle()
     {
-        if (_maxDayTime <= 0f)
+        if (_endDayTime <= 0f)
             return;
 
         // Algemene progress blijft doorlopen
-        ProgressTime += Time.deltaTime * timeSpeed;
+        StartProgressTime += Time.deltaTime * TimeSpeed;
 
         // Zonlicht loopt van 0 tot 20 en reset daarna
-        _sunMoonTime += Time.deltaTime * timeSpeed;
+        StartDayTime += Time.deltaTime * TimeSpeed;
 
-        if (_sunMoonTime >= _maxDayTime)
-            _sunMoonTime = 0f;
+        if (StartDayTime >= _endDayTime)
+            StartDayTime = 0f;
 
-        float progress = Mathf.Clamp01(ProgressTime / _endProgressTime);
+        float progress = Mathf.Clamp01(StartProgressTime / _endProgressTime);
 
         // Dag/nacht op basis van de 20 seconden cyclus
-        float sunmoonshine = _sunMoonTime / _maxDayTime;
+        float sunmoonshine = StartDayTime / _endDayTime;
 
         if (_timeSlider != null)
             _timeSlider.value = progress;
@@ -136,7 +135,7 @@ public class TimeManager : MonoBehaviour
 
     public void GoToConclusion()
     {
-        if (ProgressTime >= _endProgressTime)
+        if (StartProgressTime >= _endProgressTime)
         {
             // Alles stoppen
             StopTimer();
@@ -149,7 +148,7 @@ public class TimeManager : MonoBehaviour
                 _directionalLight.enabled = false;
 
             // Progress op maximum zetten
-            ProgressTime = _endProgressTime;
+            StartProgressTime = _endProgressTime;
 
             if (_timeSlider != null)
                 _timeSlider.value = 1f;

@@ -11,6 +11,7 @@ TagManager:
   - Animals
   - paprika
   - Light
+  - TimeManager
   layers:
   - Default
   - TransparentFX
