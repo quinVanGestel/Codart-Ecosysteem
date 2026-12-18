@@ -131,7 +131,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sun
   _raysPerSecond: 2000
-  _energyPerSecond: 100000
+  _energyPerSecond: 50000
   Efficiency: 1
   _layerMask:
     serializedVersion: 2
