@@ -19,12 +19,13 @@ public class OrganismSpawner : MonoBehaviour
 
     [Header("Spawning")]
     [SerializeField] private float SpawnOffset = 0.02f;
+    [SerializeField] private float SpawnHeight = 0f;
 
     [Header("Random Rotation")]
     public float RandomRotation = 360f;
 
     [Header("Object Limit")]
-    public int EcoSystemCap = 50;
+    public int EcoSystemCap = 100;
 
     private List<GameObject> _inEcosystem = new List<GameObject>();
 
@@ -90,8 +91,8 @@ public class OrganismSpawner : MonoBehaviour
             return;
         }
 
-        // Preserve the actual ground position.
-        spawnPosition += Vector3.up * SpawnOffset;
+        // Spawn height + spacing offset.
+        spawnPosition += Vector3.up * (SpawnHeight + SpawnOffset);
 
         // Random Y rotation.
         Vector3 rotation = selectedPrefab.transform.eulerAngles;
@@ -110,8 +111,14 @@ public class OrganismSpawner : MonoBehaviour
         if (_soundManager != null)
             _soundManager.Placesfx(selectedObjectIndex);
     }
-    void Update()
+
+    private void Update()
     {
-        OrganismsTxt.text = "Organisms: " + _inEcosystem.Count + " / " + EcoSystemCap;
+        if (OrganismsTxt != null)
+        {
+            OrganismsTxt.text =
+                "Organisms: " + _inEcosystem.Count +
+                " / " + EcoSystemCap;
+        }
     }
 }

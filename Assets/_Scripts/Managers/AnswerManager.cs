@@ -1,4 +1,5 @@
 
+using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -73,7 +74,7 @@ public class AnswerManager : MonoBehaviour
         if (Answer == CorrectAnswer)
         {
             Debug.Log("CORRECT ANSWER!");
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            UnityEngine.SceneManagement.SceneManager.LoadScene("Sucess");
         }
         else
         {

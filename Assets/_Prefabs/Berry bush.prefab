@@ -165,10 +165,10 @@ PrefabInstance:
       addedObject: {fileID: 5882024095911649219}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fdb83f9fa9b303049aae695526062964, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7145987093709498214}
+      addedObject: {fileID: 6010985279716075058}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fdb83f9fa9b303049aae695526062964, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6010985279716075058}
+      addedObject: {fileID: 7795534189860748671}
   m_SourcePrefab: {fileID: 100100000, guid: fdb83f9fa9b303049aae695526062964, type: 3}
 --- !u!4 &3770383749143687296 stripped
 Transform:
@@ -214,27 +214,6 @@ MonoBehaviour:
   _reproductionRadius: 0
   _maxAgeSeconds: 0
   _fertileAgeSeconds: 0
---- !u!135 &7145987093709498214
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4546604446505577018}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 1.387872
-  m_Center: {x: 0.04500228, y: -0.07035482, z: -0.064522386}
 --- !u!54 &6010985279716075058
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -261,4 +240,27 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 90
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
+--- !u!136 &7795534189860748671
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4546604446505577018}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 1.3
+  m_Height: 2.62
+  m_Direction: 2
+  m_Center: {x: 0, y: 0, z: 0}

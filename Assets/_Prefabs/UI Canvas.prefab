@@ -4303,7 +4303,6 @@ GameObject:
   - component: {fileID: 4298475213789128817}
   - component: {fileID: 2862832267753337574}
   - component: {fileID: 1392514874745994653}
-  - component: {fileID: 1200489614104918559}
   m_Layer: 5
   m_Name: ChooseResearch(TMP)
   m_TagString: Untagged
@@ -4430,22 +4429,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!111 &1200489614104918559
-Animation:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5843137148191229259}
-  m_Enabled: 1
-  serializedVersion: 4
-  m_Animation: {fileID: 0}
-  m_Animations: []
-  m_WrapMode: 0
-  m_PlayAutomatically: 1
-  m_AnimatePhysics: 0
-  m_UpdateMode: 0
-  m_CullingType: 0
 --- !u!1 &6056222673742351507
 GameObject:
   m_ObjectHideFlags: 0

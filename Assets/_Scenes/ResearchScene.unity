@@ -2764,6 +2764,10 @@ PrefabInstance:
       propertyPath: _organismSpawner
       value: 
       objectReference: {fileID: 1349680187}
+    - target: {fileID: 157069793579234993, guid: bc54df08809e2fb4b87a9061512ae39d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -130
+      objectReference: {fileID: 0}
     - target: {fileID: 305805814253185490, guid: bc54df08809e2fb4b87a9061512ae39d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 2
@@ -2852,6 +2856,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: UI Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 1392514874745994653, guid: bc54df08809e2fb4b87a9061512ae39d, type: 3}
+      propertyPath: m_text
+      value: 'Kies een onderzoeksvraag:'
+      objectReference: {fileID: 0}
     - target: {fileID: 1540956562462450462, guid: bc54df08809e2fb4b87a9061512ae39d, type: 3}
       propertyPath: m_text
       value: Wolf
@@ -2930,7 +2938,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2996634498186778311, guid: bc54df08809e2fb4b87a9061512ae39d, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3026311736534830431, guid: bc54df08809e2fb4b87a9061512ae39d, type: 3}
       propertyPath: ResearchChoice
@@ -3046,7 +3054,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4224084677510563598, guid: bc54df08809e2fb4b87a9061512ae39d, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4419421185707006712, guid: bc54df08809e2fb4b87a9061512ae39d, type: 3}
       propertyPath: m_IsActive
@@ -3096,6 +3104,10 @@ PrefabInstance:
       propertyPath: ResearchChoice
       value: 
       objectReference: {fileID: 59441692}
+    - target: {fileID: 4804541331732990130, guid: bc54df08809e2fb4b87a9061512ae39d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 422
+      objectReference: {fileID: 0}
     - target: {fileID: 4888599461683610479, guid: bc54df08809e2fb4b87a9061512ae39d, type: 3}
       propertyPath: m_fontSize
       value: 15
@@ -3816,8 +3828,33 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2845391513529721685, guid: bc54df08809e2fb4b87a9061512ae39d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 961194167}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5843137148191229259, guid: bc54df08809e2fb4b87a9061512ae39d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1268403568}
   m_SourcePrefab: {fileID: 100100000, guid: bc54df08809e2fb4b87a9061512ae39d, type: 3}
+--- !u!1 &1268403567 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5843137148191229259, guid: bc54df08809e2fb4b87a9061512ae39d, type: 3}
+  m_PrefabInstance: {fileID: 1268403566}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1268403568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1268403567}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5fcc5f49caccf74cb49a70b9b684fcf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TextAnimation
+  AnimationSpeed: 1
+  MinScale: 0.5
+  MaxScale: 1
+  MoveSpeed: 1
+  MoveAmount: 5
 --- !u!1 &1295957058
 GameObject:
   m_ObjectHideFlags: 0
@@ -3933,6 +3970,7 @@ MonoBehaviour:
   - {fileID: 859487728862405981, guid: 615e2f2c87f087c45a1aac4bb555cf2b, type: 3}
   - {fileID: 7548018718729335288, guid: f57bc0484af9b724eb6b266bcc18bb64, type: 3}
   SpawnOffset: 0.02
+  SpawnHeight: 5
   RandomRotation: 360
   EcoSystemCap: 100
   OrganismsTxt: {fileID: 1567255466}
@@ -3964,8 +4002,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
   Plantsound: {fileID: 1832710801}
   EatSound: {fileID: 1832710800}
-  CorrectSound: {fileID: 0}
-  IncorrectSound: {fileID: 0}
+  CorrectSound: {fileID: 1819110628}
+  IncorrectSound: {fileID: 462390424}
 --- !u!114 &1349680190
 MonoBehaviour:
   m_ObjectHideFlags: 0
